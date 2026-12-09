@@ -1,0 +1,7 @@
+# Point d'entrée unique : `docker compose up -d --build`
+# Assemble la stack Supabase auto-hébergée + le frontend EndoStory Hub.
+include:
+  - path:
+      - deploy/supabase/docker-compose.yml
+      - deploy/supabase/docker-compose.app.yml
+    env_file: deploy/supabase/.env

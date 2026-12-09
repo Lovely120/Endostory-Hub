@@ -1,0 +1,31 @@
+# Surcouche applicative : s'ajoute à la stack Supabase officielle (docker-compose.yml du même dossier).
+# - hub       : le frontend EndoStory Hub (image construite depuis le Dockerfile à la racine)
+# - functions : on y monte les Edge Functions du projet (admin-users, ai-assistant)
+services:
+  hub:
+    container_name: endostory-hub
+    image: endostory-hub:compose
+    build:
+      context: ../..
+      args:
+        # URL publique de l'API Supabase vue depuis le NAVIGATEUR (passe par la passerelle, port 8000)
+        VITE_SUPABASE_URL: ${SUPABASE_PUBLIC_URL}
+        # Clé anon : publique par conception (la sécurité repose sur les règles RLS)
+        VITE_SUPABASE_ANON_KEY: ${ANON_KEY}
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    depends_on:
+      api-gw:
+        condition: service_healthy
+
+  functions:
+    volumes:
+      - ../../supabase/functions/_shared:/home/deno/functions/_shared:ro
+      - ../../supabase/functions/admin-users:/home/deno/functions/admin-users:ro
+      - ../../supabase/functions/ai-assistant:/home/deno/functions/ai-assistant:ro
+    environment:
+      SITE_URL: ${SITE_URL}
+      ALLOWED_ORIGIN: ${SITE_URL}
+      # Optionnel : sans clé, l'assistant IA affiche « non configuré »
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}

@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Fond blanc légèrement rosé, violet EndoStory en primaire */
+    --background: 320 40% 99%;
+    --foreground: 282 60% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 282 60% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 282 60% 8%;
+    --primary: 281 100% 25%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 300 45% 96%;
+    --secondary-foreground: 281 100% 25%;
+    --muted: 300 30% 96%;
+    --muted-foreground: 282 12% 40%;
+    --accent: 306 60% 95%;
+    --accent-foreground: 281 100% 25%;
+    --destructive: 350 75% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 300 15% 91%;
+    --input: 300 15% 89%;
+    --ring: 305 63% 44%;
+    --radius: 20px;
+    --sidebar: 0 0% 100%;
+  }
+
+  .dark {
+    --background: 282 45% 6%;
+    --foreground: 300 30% 96%;
+    --card: 282 40% 9%;
+    --card-foreground: 300 30% 96%;
+    --popover: 282 40% 10%;
+    --popover-foreground: 300 30% 96%;
+    --primary: 314 89% 78%;
+    --primary-foreground: 282 70% 12%;
+    --secondary: 282 35% 16%;
+    --secondary-foreground: 300 30% 96%;
+    --muted: 282 30% 14%;
+    --muted-foreground: 290 15% 70%;
+    --accent: 290 40% 18%;
+    --accent-foreground: 314 89% 85%;
+    --destructive: 350 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 285 25% 18%;
+    --input: 285 25% 22%;
+    --ring: 314 89% 78%;
+    --sidebar: 282 42% 8%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply min-w-0 rounded-[20px] border bg-card text-card-foreground shadow-card;
+  }
+  .text-gradient {
+    @apply bg-brand bg-clip-text text-transparent;
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

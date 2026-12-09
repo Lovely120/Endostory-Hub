@@ -1,0 +1,12 @@
+node_modules
+dist
+.env
+.env.local
+supabase
+scripts
+.git
+*.html.bak
+OrchestLab*.html
+README.md
+deploy
+docker-compose.yml

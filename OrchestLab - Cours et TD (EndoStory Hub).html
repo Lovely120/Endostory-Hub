@@ -1,0 +1,1485 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>OrchestLab — Cours et TD (EndoStory Hub)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout : barre latérale fixe (sommaire du cours et des TD) + colonne de lecture de 72ch.
+   Identité reprise du support OrchestLab : bleu nuit, jaune signal, bleu adapter. */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --fg:#0c1b2b; --muted:#4b5a6b; --line:#d6dde6; --line-strong:#8c99a8;
+  --accent:#a86f00; --accent-fill:#fbbf24; --accent-soft:#fff3cf; --blue:#1857b8; --tint:#eceff3;
+  --code-bg:#0f2133; --code-fg:#e3ebf4; --code-muted:#8aa0b6; --side:#0c1b2b; --side-fg:#d9e3ee; --side-muted:#8ea2b7;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1724; --surface:#0f2030; --fg:#e4ecf4; --muted:#9db0c3; --line:#203549; --line-strong:#5f7489;
+  --accent:#fbbf24; --accent-fill:#fbbf24; --accent-soft:#2c2914; --blue:#6aa6f5; --tint:#152a3d;
+  --code-bg:#061321; --code-fg:#e3ebf4; --code-muted:#7d93a9; --side:#06111c; --side-fg:#d9e3ee; --side-muted:#7f94a9;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0a1724; --surface:#0f2030; --fg:#e4ecf4; --muted:#9db0c3; --line:#203549; --line-strong:#5f7489;
+  --accent:#fbbf24; --accent-fill:#fbbf24; --accent-soft:#2c2914; --blue:#6aa6f5; --tint:#152a3d;
+  --code-bg:#061321; --code-fg:#e3ebf4; --code-muted:#7d93a9; --side:#06111c; --side-fg:#d9e3ee; --side-muted:#7f94a9;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent-fill);outline-offset:2px;border-radius:4px}
+
+.shell{display:grid;grid-template-columns:288px minmax(0,1fr);min-height:100%}
+/* Sidebar */
+.side{background:var(--side);color:var(--side-fg);position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 20px 40px;
+  padding-left:max(20px,env(safe-area-inset-left,0px))}
+.brand{display:flex;flex-direction:column;gap:6px;margin-bottom:24px}
+.chip{display:inline-block;align-self:flex-start;background:var(--accent-fill);color:#0c1b2b;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;padding:6px 9px;border-radius:4px}
+.brand b{font:800 26px/1 var(--display);letter-spacing:.02em;color:#fff}
+.brand span{font-size:13px;color:var(--side-muted)}
+.side nav h2{font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-fill);margin:22px 0 8px}
+.side nav ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1px}
+.side nav a{display:flex;gap:10px;color:var(--side-fg);text-decoration:none;font-size:14px;line-height:1.35;padding:6px 8px;border-radius:5px}
+.side nav a .k{font:500 12px/1.6 var(--mono);color:var(--side-muted);min-width:2.6em}
+.side nav a:hover{background:rgba(255,255,255,.06)}
+.side nav a.on{background:rgba(251,191,36,.14);color:#fff}
+.side nav a.on .k{color:var(--accent-fill)}
+
+/* Main */
+main{min-width:0;padding-block:0 96px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:780px;margin:0 auto}
+.hero{padding:56px 0 32px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero .chip{margin-bottom:18px}
+.hero h1{font:800 clamp(34px,6vw,54px)/1.02 var(--display);letter-spacing:.01em;margin:0 0 12px;text-wrap:balance}
+.hero .tagline{font:600 clamp(18px,2.6vw,22px)/1.3 var(--body);color:var(--accent);margin:0 0 18px}
+.hero p{max-width:65ch;color:var(--muted);margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+.facts li{font:500 13px/1 var(--mono);border:1px solid var(--line);background:var(--surface);padding:8px 10px;border-radius:4px;color:var(--fg)}
+
+.part{margin-top:64px}
+.part-head{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--accent-fill);padding-bottom:10px;margin-bottom:8px}
+.part-head .num{font:800 15px/1 var(--display);color:var(--accent);letter-spacing:.1em;text-transform:uppercase}
+.part-head h2{font:800 clamp(26px,4vw,34px)/1.1 var(--display);margin:0;text-wrap:balance}
+
+section.chap{padding-top:40px}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h3{font:800 clamp(22px,3vw,27px)/1.2 var(--display);margin:0 0 14px;text-wrap:balance}
+h4{font:600 18px/1.35 var(--body);margin:30px 0 8px}
+p,li{max-width:68ch}
+p{margin:0 0 14px}
+.lead{font-size:18px;line-height:1.6}
+ul,ol{padding-left:1.3em;margin:0 0 16px}
+li{margin-bottom:6px}
+li::marker{color:var(--muted)}
+strong{font-weight:600}
+code{font:500 .86em var(--mono);background:var(--tint);padding:.1em .35em;border-radius:3px;overflow-wrap:anywhere}
+
+.tbl{overflow-x:auto;margin:16px 0 22px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+th{font:600 12px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--tint)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+td.pts,th.pts{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.codewrap{position:relative;margin:14px 0 20px}
+pre{background:var(--code-bg);color:var(--code-fg);font:13.5px/1.6 var(--mono);padding:16px 18px;border-radius:6px;overflow-x:auto;margin:0}
+pre .c{color:var(--code-muted)}
+.copy{position:absolute;top:8px;right:8px;font:500 12px/1 var(--body);background:rgba(255,255,255,.08);color:var(--code-fg);border:1px solid rgba(255,255,255,.18);border-radius:4px;padding:6px 9px;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.16)}
+
+figure{margin:22px 0 26px}
+.fig{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px}
+.fig svg{display:block;width:100%;min-width:560px;height:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px;max-width:68ch}
+svg .bx{fill:none;stroke:var(--line-strong);stroke-width:1.25}
+svg .key{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+svg .base{fill:var(--tint);stroke:var(--line-strong);stroke-width:1}
+svg .grp{fill:none;stroke:var(--line);stroke-width:1.5}
+svg .ln{fill:none;stroke:var(--line-strong);stroke-width:1.25}
+svg .dash{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-dasharray:4 4}
+svg .ah{fill:var(--line-strong)}
+svg .t{fill:var(--fg);font:600 13px var(--body)}
+svg .n{fill:var(--fg);font:400 13px var(--body)}
+svg .s{fill:var(--muted);font:400 11.5px var(--body)}
+svg .g{fill:var(--muted);font:600 13px var(--body)}
+svg .h{fill:var(--fg);font:800 15px var(--display)}
+
+.note{border-left:3px solid var(--accent-fill);background:var(--accent-soft);padding:12px 16px;border-radius:0 6px 6px 0;margin:18px 0}
+.note p:last-child{margin:0}
+
+/* Fiches TD */
+article.td{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+article.td>header{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--tint)}
+article.td>header h4{margin:0;font:800 19px/1.25 var(--display)}
+.rel{font:500 12px/1 var(--mono);background:var(--accent-fill);color:#0c1b2b;padding:5px 7px;border-radius:3px}
+.inc{font:500 12px/1 var(--mono);color:var(--blue);border:1px solid currentColor;padding:4px 7px;border-radius:3px}
+dl.fiche{display:grid;grid-template-columns:132px minmax(0,1fr);margin:0}
+dl.fiche dt,dl.fiche dd{padding:12px 18px;border-bottom:1px solid var(--line);margin:0}
+dl.fiche dt{font:600 12px/1.5 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+dl.fiche dd{min-width:0}
+dl.fiche dd ol,dl.fiche dd ul{margin:0}
+dl.fiche dd p{margin:0}
+dl.fiche dt:last-of-type,dl.fiche dd:last-of-type{border-bottom:0}
+
+.mobnav{display:none}
+@media (max-width:900px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .side{display:none}
+  .mobnav{display:block;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--side);color:var(--side-fg);
+    padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--side)}
+  .mobnav summary{list-style:none;cursor:pointer;padding:12px 0;font:600 14px var(--body);display:flex;justify-content:space-between}
+  .mobnav summary::-webkit-details-marker{display:none}
+  .mobnav summary::after{content:"Sommaire ▾";font-weight:400;color:var(--side-muted)}
+  .mobnav[open] summary::after{content:"Fermer ▴"}
+  .mobnav nav{max-height:70vh;overflow-y:auto;padding-bottom:14px}
+  .mobnav nav h2{font:600 11px/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-fill);margin:14px 0 6px}
+  .mobnav nav ol{list-style:none;margin:0;padding:0}
+  .mobnav nav a{display:block;color:var(--side-fg);text-decoration:none;padding:6px 0;font-size:14px}
+  html{scroll-padding-top:60px}
+}
+@media (max-width:560px){
+  dl.fiche{grid-template-columns:minmax(0,1fr)}
+  dl.fiche dt{border-bottom:0;padding-bottom:0}
+  body{font-size:15.5px}
+}
+</style>
+
+<div class="shell">
+<aside class="side" aria-label="Sommaire">
+  <div class="brand"><span class="chip">Projet fil rouge</span><b>ORCHESTLAB</b><span>Conteneurisation et orchestration</span></div>
+  <nav id="nav">
+    <h2>Partie 1 · Conteneurs</h2>
+    <ol>
+      <li><a href="#ch1"><span class="k">01</span>Pourquoi les conteneurs</a></li>
+      <li><a href="#ch2"><span class="k">02</span>Fonctionnement d'un conteneur</a></li>
+      <li><a href="#ch3"><span class="k">03</span>Images et Dockerfile</a></li>
+      <li><a href="#ch4"><span class="k">04</span>Réseau et stockage Docker</a></li>
+      <li><a href="#ch5"><span class="k">05</span>Docker Compose</a></li>
+    </ol>
+    <h2>Partie 2 · Kubernetes</h2>
+    <ol>
+      <li><a href="#ch6"><span class="k">06</span>Pourquoi orchestrer</a></li>
+      <li><a href="#ch7"><span class="k">07</span>Architecture</a></li>
+      <li><a href="#ch8"><span class="k">08</span>Objets Kubernetes</a></li>
+      <li><a href="#ch9"><span class="k">09</span>Réseau et stockage K8s</a></li>
+      <li><a href="#ch10"><span class="k">10</span>K8s, K3s et distributions</a></li>
+      <li><a href="#ch11"><span class="k">11</span>Mettre en place un cluster</a></li>
+      <li><a href="#ch12"><span class="k">12</span>Exploiter</a></li>
+      <li><a href="#ch13"><span class="k">13</span>Sécurité</a></li>
+      <li><a href="#ch14"><span class="k">14</span>Observabilité</a></li>
+      <li><a href="#glossaire"><span class="k">—</span>Glossaire</a></li>
+    </ol>
+    <h2>Partie 3 · Travaux dirigés</h2>
+    <ol>
+      <li><a href="#parcours"><span class="k">—</span>Le parcours</a></li>
+      <li><a href="#td0"><span class="k">TD0</span>Lab Proxmox</a></li>
+      <li><a href="#conteneuriser"><span class="k">TD1</span>Conteneuriser (TD1–3)</a></li>
+      <li><a href="#composer"><span class="k">TD4</span>Composer (TD4–5)</a></li>
+      <li><a href="#orchestrer"><span class="k">TD6</span>Orchestrer (TD6–8)</a></li>
+      <li><a href="#operer"><span class="k">TD9</span>Opérer (TD9–10)</a></li>
+      <li><a href="#td11"><span class="k">TD11</span>Observabilité</a></li>
+      <li><a href="#td12"><span class="k">TD12</span>Sécurité</a></li>
+      <li><a href="#tp"><span class="k">TP</span>TP final</a></li>
+      <li><a href="#audit"><span class="k">AUD</span>Audit final</a></li>
+      <li><a href="#annexes"><span class="k">—</span>Annexes</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<div style="min-width:0">
+<details class="mobnav" id="mobnav"><summary>ORCHESTLAB</summary><nav id="mobnav-inner"></nav></details>
+
+<main>
+<div class="col">
+
+<header class="hero">
+  <span class="chip">Projet fil rouge</span>
+  <h1>ORCHESTLAB</h1>
+  <p class="tagline">Décrire une fois. Déployer partout.</p>
+  <p>Cours et travaux dirigés pour apprendre la conteneurisation avec Docker, les fondamentaux de Kubernetes (K8s et K3s), leur mise en place sur Proxmox, puis l'exploitation, la sécurité et l'observabilité. Le parcours se termine par un déploiement Kubernetes sur VM Proxmox et un audit des vulnérabilités et de l'observabilité.</p>
+  <ul class="facts"><li>14 chapitres</li><li>13 TD de 3 h</li><li>TP final 6 h</li><li>Audit 3 h</li><li>≈ 48 h</li></ul>
+</header>
+
+<!-- ============ PARTIE 1 ============ -->
+<div class="part"><div class="part-head"><span class="num">Partie 1</span><h2>Les conteneurs</h2></div></div>
+
+<section class="chap" id="intro">
+<p class="eyebrow">Introduction</p>
+<h3>Ce que couvre le cours</h3>
+<p class="lead">Ce cours explique ce qu'est un conteneur, puis comment Kubernetes les fait tourner à grande échelle. Chaque chapitre se présente en 20 à 40 minutes en début de TD, puis le TD fait manipuler la notion.</p>
+<p><strong>À la fin du cours, un étudiant sait</strong> : expliquer ce qui distingue un conteneur d'une VM au niveau du noyau ; construire et diffuser une image propre ; décrire l'architecture d'un cluster Kubernetes et le rôle de chaque composant ; choisir entre Kubernetes « vanilla » et k3s ; installer un cluster ; déployer, exposer, scaler, sécuriser et observer une application.</p>
+<div class="tbl"><table>
+<thead><tr><th>Chapitre</th><th>TD associé</th></tr></thead>
+<tbody>
+<tr><td>1. Pourquoi les conteneurs</td><td>TD0, TD1</td></tr>
+<tr><td>2. Comment fonctionne un conteneur</td><td>TD1</td></tr>
+<tr><td>3. Images, registries et Dockerfile</td><td>TD2</td></tr>
+<tr><td>4. Réseau et stockage avec Docker</td><td>TD3</td></tr>
+<tr><td>5. Docker Compose</td><td>TD4, TD5</td></tr>
+<tr><td>6. Pourquoi orchestrer</td><td>TD6</td></tr>
+<tr><td>7. Architecture de Kubernetes</td><td>TD6</td></tr>
+<tr><td>8. Les objets Kubernetes</td><td>TD7, TD8</td></tr>
+<tr><td>9. Réseau et stockage dans Kubernetes</td><td>TD7, TD8</td></tr>
+<tr><td>10. K8s, K3s et distributions</td><td>TD6</td></tr>
+<tr><td>11. Mettre en place un cluster</td><td>TD6</td></tr>
+<tr><td>12. Exploiter</td><td>TD9, TD10</td></tr>
+<tr><td>13. Sécurité</td><td>TD12, audit</td></tr>
+<tr><td>14. Observabilité</td><td>TD11, audit</td></tr>
+</tbody></table></div>
+<div class="note"><p>Le fil conducteur reste celui d'OrchestLab : séparer <strong>l'intention</strong> (« je veux 3 API disponibles ») de <strong>l'implémentation</strong> (Docker, Kubernetes). À chaque chapitre, se demander ce qui relève du concept et ce qui relève de l'outil.</p></div>
+</section>
+
+<section class="chap" id="ch1">
+<p class="eyebrow">Chapitre 1</p>
+<h3>Pourquoi les conteneurs</h3>
+<p class="lead">Un conteneur est un processus Linux ordinaire, isolé et limité par le noyau, livré avec tout ce dont il a besoin pour s'exécuter. Il résout le problème du « ça marche sur ma machine » en emballant l'application avec ses dépendances.</p>
+<p><strong>Le problème de départ</strong> : une application dépend d'une version de langage, de bibliothèques, de fichiers de configuration. Entre le poste du développeur, la recette et la production, ces éléments divergent. Les conteneurs figent cet environnement dans une <strong>image</strong> immuable, identique partout.</p>
+<p><strong>VM et conteneur ne virtualisent pas la même chose</strong> :</p>
+<ul>
+<li>Une <strong>machine virtuelle</strong> virtualise le matériel. L'hyperviseur (Proxmox/KVM, VMware ESXi, Hyper-V) présente un matériel virtuel sur lequel tourne un système d'exploitation complet, avec son propre noyau.</li>
+<li>Un <strong>conteneur</strong> virtualise le système d'exploitation. Tous les conteneurs d'une machine partagent le noyau de l'hôte ; seul l'espace utilisateur (bibliothèques, binaires, application) est propre à chacun.</li>
+</ul>
+<figure>
+<div class="fig">
+<svg viewBox="0 0 760 360" role="img" aria-label="Une VM embarque son propre noyau, un conteneur partage celui de l'hôte">
+<text class="h" x="24" y="32">Une VM embarque son propre noyau, un conteneur partage celui de l'hôte</text>
+<text class="g" x="24" y="78">Machines virtuelles</text><text class="g" x="388" y="78">Conteneurs</text>
+<rect class="bx" x="24" y="96" width="170" height="40" rx="8"/><rect class="bx" x="202" y="96" width="170" height="40" rx="8"/>
+<rect class="bx" x="24" y="144" width="170" height="40" rx="8"/><rect class="bx" x="202" y="144" width="170" height="40" rx="8"/>
+<rect class="key" x="24" y="192" width="170" height="40" rx="8"/><rect class="key" x="202" y="192" width="170" height="40" rx="8"/>
+<rect class="bx" x="24" y="248" width="348" height="40" rx="8"/><rect class="base" x="24" y="296" width="348" height="40" rx="8"/>
+<text class="t" x="109" y="120" text-anchor="middle">App A</text><text class="t" x="287" y="120" text-anchor="middle">App B</text>
+<text class="n" x="109" y="168" text-anchor="middle">Bibliothèques</text><text class="n" x="287" y="168" text-anchor="middle">Bibliothèques</text>
+<text class="t" x="109" y="216" text-anchor="middle">OS invité + noyau</text><text class="t" x="287" y="216" text-anchor="middle">OS invité + noyau</text>
+<text class="n" x="198" y="272" text-anchor="middle">Hyperviseur (Proxmox / KVM)</text><text class="n" x="198" y="320" text-anchor="middle">Matériel</text>
+<rect class="bx" x="388" y="96" width="108" height="40" rx="8"/><rect class="bx" x="508" y="96" width="108" height="40" rx="8"/><rect class="bx" x="628" y="96" width="108" height="40" rx="8"/>
+<rect class="bx" x="388" y="144" width="108" height="40" rx="8"/><rect class="bx" x="508" y="144" width="108" height="40" rx="8"/><rect class="bx" x="628" y="144" width="108" height="40" rx="8"/>
+<rect class="bx" x="388" y="192" width="348" height="40" rx="8"/><rect class="key" x="388" y="248" width="348" height="40" rx="8"/><rect class="base" x="388" y="296" width="348" height="40" rx="8"/>
+<text class="t" x="442" y="120" text-anchor="middle">App A</text><text class="t" x="562" y="120" text-anchor="middle">App B</text><text class="t" x="682" y="120" text-anchor="middle">App C</text>
+<text class="s" x="442" y="168" text-anchor="middle">Bibliothèques</text><text class="s" x="562" y="168" text-anchor="middle">Bibliothèques</text><text class="s" x="682" y="168" text-anchor="middle">Bibliothèques</text>
+<text class="n" x="562" y="216" text-anchor="middle">Moteur (Docker / containerd)</text>
+<text class="t" x="562" y="272" text-anchor="middle">OS hôte + noyau Linux partagé</text>
+<text class="n" x="562" y="320" text-anchor="middle">Matériel (ou VM)</text>
+</svg>
+</div>
+<figcaption>Le bloc en jaune est le noyau : une copie par VM d'un côté, une seule partagée par tous les conteneurs de l'autre.</figcaption>
+</figure>
+<div class="tbl"><table>
+<thead><tr><th>Critère</th><th>Machine virtuelle</th><th>Conteneur</th></tr></thead>
+<tbody>
+<tr><td>Ce qui est isolé</td><td>matériel virtuel + OS complet</td><td>processus, via le noyau partagé</td></tr>
+<tr><td>Démarrage</td><td>dizaines de secondes à minutes</td><td>de l'ordre de la seconde</td></tr>
+<tr><td>Taille typique</td><td>plusieurs Go</td><td>quelques Mo à quelques centaines de Mo</td></tr>
+<tr><td>Densité sur un hôte</td><td>dizaines</td><td>centaines</td></tr>
+<tr><td>Isolation</td><td>forte (frontière matérielle)</td><td>plus faible (une faille noyau touche tous les conteneurs)</td></tr>
+<tr><td>OS invité</td><td>n'importe lequel</td><td>même famille de noyau que l'hôte (Linux sur Linux)</td></tr>
+</tbody></table></div>
+<p><strong>Les deux sont complémentaires</strong> : dans ce cours, les conteneurs tournent dans des VM Proxmox. C'est le cas le plus courant en entreprise et dans le cloud : la VM apporte l'isolation forte entre clients ou environnements, le conteneur apporte la portabilité et la densité.</p>
+<p><strong>Bénéfices</strong> : portabilité, démarrage rapide, déploiements reproductibles, découpage en microservices, meilleure utilisation des ressources.</p>
+<p><strong>Limites à annoncer dès le départ</strong> : l'isolation est plus faible qu'une VM ; les données ne survivent pas au conteneur sans volume ; faire tourner beaucoup de conteneurs sur plusieurs machines demande un orchestrateur (partie 2).</p>
+<p><strong>Repères historiques</strong> : chroot (1979) isole l'arborescence de fichiers ; FreeBSD Jails (2000) ; namespaces et cgroups dans Linux (2002-2008) ; LXC (2008) ; Docker (2013) rend le tout simple à utiliser ; l'Open Container Initiative (2015) standardise les formats ; Kubernetes (2014, issu de Borg chez Google) devient le standard d'orchestration.</p>
+</section>
+
+<section class="chap" id="ch2">
+<p class="eyebrow">Chapitre 2</p>
+<h3>Comment fonctionne un conteneur</h3>
+<p class="lead">Un conteneur repose sur trois mécanismes du noyau Linux : les <strong>namespaces</strong> décident de ce que le processus voit, les <strong>cgroups</strong> décident de ce qu'il peut consommer, et un <strong>système de fichiers en couches</strong> lui fournit son arborescence. Docker n'invente rien : il orchestre ces briques.</p>
+<h4>Namespaces : ce que le processus voit</h4>
+<p>Chaque namespace donne au processus sa propre vue d'une ressource du système.</p>
+<div class="tbl"><table>
+<thead><tr><th>Namespace</th><th>Isole</th><th>Effet visible</th></tr></thead>
+<tbody>
+<tr><td>PID</td><td>les numéros de processus</td><td>l'application est le PID 1 dans son conteneur</td></tr>
+<tr><td>NET</td><td>interfaces, routes, ports, règles de pare-feu</td><td>chaque conteneur a sa propre IP et ses propres ports</td></tr>
+<tr><td>MNT</td><td>les points de montage</td><td>le conteneur voit son propre <code>/</code></td></tr>
+<tr><td>UTS</td><td>nom d'hôte</td><td><code>hostname</code> différent de l'hôte</td></tr>
+<tr><td>IPC</td><td>mémoire partagée, files de messages</td><td>pas de communication IPC avec l'hôte</td></tr>
+<tr><td>USER</td><td>UID/GID</td><td>root dans le conteneur peut être un utilisateur non privilégié sur l'hôte (mode rootless)</td></tr>
+<tr><td>CGROUP</td><td>la vue de l'arborescence cgroups</td><td>le conteneur ne voit que ses propres limites</td></tr>
+</tbody></table></div>
+<p>À montrer en cours : depuis l'hôte, <code>ps aux</code> voit le processus du conteneur avec un PID ordinaire, alors que dans le conteneur il est le PID 1. C'est le même processus vu depuis deux namespaces.</p>
+<h4>Cgroups : ce que le processus peut consommer</h4>
+<p>Les control groups (aujourd'hui cgroups v2) limitent et mesurent les ressources d'un groupe de processus : CPU, mémoire, I/O disque, nombre de processus. Un conteneur qui dépasse sa limite mémoire est tué par le noyau (OOM kill) ; une limite CPU le ralentit sans le tuer. Ce sont exactement les <code>limits</code> que l'on retrouvera dans Kubernetes.</p>
+<h4>Système de fichiers en couches</h4>
+<p>Une image est un empilement de couches en lecture seule. Au démarrage, le moteur ajoute une couche en écriture propre au conteneur et présente l'ensemble comme un seul système de fichiers grâce à <strong>OverlayFS</strong>. Conséquences :</p>
+<ul>
+<li>plusieurs conteneurs partagent les mêmes couches d'image sur le disque ;</li>
+<li>toute écriture va dans la couche du conteneur (copy-on-write) et disparaît avec lui ;</li>
+<li>pour persister des données, il faut un volume (chapitre 4).</li>
+</ul>
+<h4>Les compléments de sécurité</h4>
+<p>Le noyau ajoute des garde-fous : les <strong>capabilities</strong> découpent les pouvoirs de root en privilèges fins (on en retire la plupart) ; <strong>seccomp</strong> filtre les appels système autorisés ; <strong>AppArmor</strong> ou <strong>SELinux</strong> restreignent les accès aux fichiers. Docker applique des profils par défaut raisonnables.</p>
+<h4>De Docker au noyau : la chaîne d'exécution</h4>
+<ol>
+<li>La CLI <code>docker</code> envoie la demande au démon <strong>dockerd</strong> via une API REST (socket <code>/var/run/docker.sock</code>).</li>
+<li>dockerd délègue la gestion du cycle de vie à <strong>containerd</strong>, un runtime de haut niveau (images, stockage, supervision).</li>
+<li>containerd appelle <strong>runc</strong>, le runtime de bas niveau qui crée concrètement namespaces et cgroups puis lance le processus.</li>
+</ol>
+<p>Cette séparation compte pour la suite : Kubernetes ne parle pas à Docker mais directement à containerd (ou CRI-O) via l'interface <strong>CRI</strong>. Depuis Kubernetes 1.24, le support direct de Docker comme runtime (dockershim) a été retiré, ce qui ne change rien aux images : elles suivent le même standard.</p>
+<h4>Le standard OCI</h4>
+<p>L'Open Container Initiative définit trois spécifications : le format d'<strong>image</strong>, le <strong>runtime</strong> (comment exécuter un conteneur) et la <strong>distribution</strong> (comment échanger des images avec un registry). Une image construite avec Docker tourne donc avec Podman, containerd ou dans Kubernetes.</p>
+<div class="note"><p><strong>Point de vigilance sécurité</strong> : l'accès au socket Docker, ou l'appartenance au groupe <code>docker</code>, équivaut à être root sur l'hôte. Les alternatives rootless (Docker rootless, Podman) réduisent ce risque.</p></div>
+</section>
+
+<section class="chap" id="ch3">
+<p class="eyebrow">Chapitre 3</p>
+<h3>Images, registries et Dockerfile</h3>
+<p class="lead">Une image est un modèle immuable ; un conteneur est une instance en cours d'exécution de cette image, comme un objet est l'instance d'une classe. On construit l'image une fois, on lance autant de conteneurs qu'on veut.</p>
+<h4>Anatomie d'une image</h4>
+<ul>
+<li>Des <strong>couches</strong> en lecture seule, chacune produite par une instruction du Dockerfile et identifiée par une empreinte SHA-256.</li>
+<li>Un <strong>manifeste</strong> qui liste les couches, et une <strong>configuration</strong> (commande par défaut, variables, utilisateur, ports exposés).</li>
+<li>Une image peut être <strong>multi-architecture</strong> (amd64, arm64) : le registry sert la bonne variante selon la machine.</li>
+</ul>
+<h4>Nommage, tags et digests</h4>
+<p>Un nom complet a la forme <code>registry/projet/image:tag</code>, par exemple <code>docker.io/library/nginx:1.27</code>. Sans registry, Docker suppose Docker Hub ; sans tag, il suppose <code>latest</code>.</p>
+<ul>
+<li>Un <strong>tag</strong> est une étiquette mobile : <code>nginx:1.27</code> peut pointer vers une autre image demain.</li>
+<li>Un <strong>digest</strong> (<code>nginx@sha256:...</code>) désigne une image précise et immuable.</li>
+<li><code>latest</code> n'est pas « la dernière version » mais simplement le tag par défaut. En production, on fixe une version, voire un digest, pour garantir la reproductibilité.</li>
+</ul>
+<h4>Registries</h4>
+<p>Un registry stocke et distribue les images via l'API standard OCI : Docker Hub, GitHub Container Registry, Quay, ou un registry privé (Harbor, GitLab, <code>registry:2</code>). Opérations : <code>docker pull</code>, <code>docker tag</code>, <code>docker push</code>, <code>docker login</code>. Un registry privé en entreprise permet de contrôler la provenance et de scanner les images avant usage.</p>
+<h4>Le Dockerfile</h4>
+<p>Un Dockerfile décrit la construction d'une image, instruction par instruction.</p>
+<div class="tbl"><table>
+<thead><tr><th>Instruction</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td><code>FROM</code></td><td>image de base (point de départ)</td></tr>
+<tr><td><code>WORKDIR</code></td><td>répertoire de travail</td></tr>
+<tr><td><code>COPY</code> / <code>ADD</code></td><td>copier des fichiers dans l'image (<code>COPY</code> à privilégier)</td></tr>
+<tr><td><code>RUN</code></td><td>exécuter une commande pendant la construction (crée une couche)</td></tr>
+<tr><td><code>ENV</code> / <code>ARG</code></td><td>variable d'exécution / variable de construction</td></tr>
+<tr><td><code>EXPOSE</code></td><td>documenter le port écouté (ne publie rien)</td></tr>
+<tr><td><code>USER</code></td><td>utilisateur d'exécution</td></tr>
+<tr><td><code>HEALTHCHECK</code></td><td>commande de vérification de santé</td></tr>
+<tr><td><code>ENTRYPOINT</code> / <code>CMD</code></td><td>exécutable lancé / arguments par défaut</td></tr>
+</tbody></table></div>
+<p><strong>Le cache de construction</strong> : Docker réutilise une couche si l'instruction et ses fichiers d'entrée n'ont pas changé. Dès qu'une couche change, toutes les suivantes sont reconstruites. D'où la règle : placer en haut ce qui change rarement (dépendances) et en bas ce qui change souvent (code).</p>
+<p><strong>Le multi-stage build</strong> : une première étape contient les outils de compilation, une seconde ne récupère que l'artefact final. L'image livrée est plus petite et ne contient ni compilateur ni code source superflu, donc moins de vulnérabilités.</p>
+<div class="codewrap"><pre><code>FROM python:3.12-slim AS build
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --prefix=/install -r requirements.txt
+
+FROM python:3.12-slim
+RUN useradd -u 10001 app
+COPY --from=build /install /usr/local
+WORKDIR /app
+COPY src/ .
+USER app
+EXPOSE 8080
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8080"]</code></pre></div>
+<h4>Bonnes pratiques</h4>
+<ol>
+<li>Partir d'une base minimale et maintenue (<code>-slim</code>, Alpine, distroless) avec une version fixée.</li>
+<li>Ordonner les instructions pour profiter du cache ; utiliser un <code>.dockerignore</code>.</li>
+<li>Construire en multi-stage.</li>
+<li>Exécuter en utilisateur non-root.</li>
+<li>Ne jamais mettre de secret dans une image : toute couche reste lisible, même si le fichier est supprimé dans une couche suivante.</li>
+<li>Un processus principal par conteneur, qui écrit ses logs sur la sortie standard.</li>
+<li>Scanner l'image (Trivy) et la reconstruire régulièrement pour intégrer les correctifs.</li>
+</ol>
+</section>
+
+<section class="chap" id="ch4">
+<p class="eyebrow">Chapitre 4</p>
+<h3>Réseau et stockage avec Docker</h3>
+<p class="lead">Un conteneur naît avec sa propre pile réseau et un système de fichiers éphémère. Le réseau Docker décide qui peut lui parler ; les volumes décident quelles données lui survivent.</p>
+<h4>Les modes réseau</h4>
+<div class="tbl"><table>
+<thead><tr><th>Driver</th><th>Principe</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td><code>bridge</code> (défaut)</td><td>réseau privé sur l'hôte, NAT vers l'extérieur</td><td>cas général sur un seul hôte</td></tr>
+<tr><td>bridge défini par l'utilisateur</td><td>idem, avec résolution DNS par nom de conteneur</td><td>recommandé pour les applications multi-conteneurs</td></tr>
+<tr><td><code>host</code></td><td>le conteneur partage la pile réseau de l'hôte</td><td>performance, outils réseau ; plus d'isolation réseau</td></tr>
+<tr><td><code>none</code></td><td>aucune interface hors loopback</td><td>traitements isolés</td></tr>
+<tr><td><code>overlay</code></td><td>réseau qui s'étend sur plusieurs hôtes</td><td>Docker Swarm</td></tr>
+<tr><td><code>macvlan</code> / <code>ipvlan</code></td><td>le conteneur obtient une adresse sur le réseau physique</td><td>intégration à un LAN existant</td></tr>
+</tbody></table></div>
+<p><strong>Fonctionnement du bridge</strong> : Docker crée un pont virtuel (<code>docker0</code>), relie chaque conteneur par une paire d'interfaces virtuelles (veth), lui attribue une IP privée (souvent en 172.17.0.0/16) et règle des règles iptables/nftables de NAT.</p>
+<p><strong>Publication de ports</strong> : <code>-p 8080:80</code> crée une règle de NAT qui redirige le port 8080 de l'hôte vers le port 80 du conteneur. Sans publication, le service n'est joignable que depuis le réseau Docker. Attention : les ports publiés contournent souvent les règles du pare-feu de l'hôte (ufw), un piège classique.</p>
+<p><strong>DNS interne</strong> : sur un réseau défini par l'utilisateur, Docker fournit un DNS embarqué (127.0.0.11) qui résout le nom des conteneurs. Les applications se trouvent par nom (<code>db:5432</code>) et non par IP, qui change à chaque recréation. Le réseau <code>bridge</code> par défaut n'offre pas ce service.</p>
+<h4>Le stockage</h4>
+<p>Toute écriture dans un conteneur va dans sa couche en écriture et disparaît à sa suppression. Trois façons de monter des données :</p>
+<div class="tbl"><table>
+<thead><tr><th>Type</th><th>Où sont les données</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td>Volume nommé</td><td>géré par Docker (<code>/var/lib/docker/volumes/</code>)</td><td>données applicatives, bases de données</td></tr>
+<tr><td>Bind mount</td><td>un chemin choisi sur l'hôte</td><td>configuration, code en développement</td></tr>
+<tr><td>tmpfs</td><td>en mémoire, jamais sur disque</td><td>données temporaires ou sensibles</td></tr>
+</tbody></table></div>
+<p>Les volumes sont indépendants du cycle de vie du conteneur, portables via des drivers (NFS, stockage cloud) et à privilégier en production. Les bind mounts créent une dépendance à l'arborescence de l'hôte et posent des questions de droits (UID du conteneur contre UID de l'hôte).</p>
+<div class="note"><p><strong>Règle à retenir</strong> : un conteneur doit pouvoir être détruit et recréé à tout moment. Tout ce qui doit survivre (données, uploads) va dans un volume ; tout le reste est jetable. C'est le principe « cattle, not pets » qui rend l'orchestration possible.</p></div>
+</section>
+
+<section class="chap" id="ch5">
+<p class="eyebrow">Chapitre 5</p>
+<h3>Docker Compose et ses limites</h3>
+<p class="lead">Compose décrit une application multi-conteneurs dans un seul fichier YAML et la gère comme un tout. C'est le premier pas vers le déclaratif : on décrit ce qu'on veut, l'outil se charge des commandes.</p>
+<h4>Les éléments d'un fichier Compose</h4>
+<ul>
+<li><code>services</code> : chaque service décrit une image (ou un <code>build</code>), ses ports, variables, volumes, réseaux, dépendances et politique de redémarrage.</li>
+<li><code>networks</code> : Compose crée par défaut un réseau dédié au projet, avec DNS par nom de service.</li>
+<li><code>volumes</code> : volumes nommés partagés ou persistants.</li>
+<li><code>secrets</code> et <code>configs</code> : fichiers montés dans les conteneurs, pour sortir les valeurs sensibles des variables d'environnement.</li>
+</ul>
+<div class="codewrap"><pre><code>services:
+  api:
+    image: registry.lab.local/shop/api:0.3.0
+    environment:
+      DB_HOST: db
+    secrets: [db_password]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: postgres:18
+    volumes: [pgdata:/var/lib/postgresql]   # PostgreSQL 18 : plus /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready"]
+      interval: 10s
+volumes:
+  pgdata:
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt</code></pre></div>
+<h4>Notions clés</h4>
+<ul>
+<li><strong>Idempotence</strong> : relancer <code>docker compose up -d</code> ne recrée que ce qui a changé.</li>
+<li><strong>Ordre de démarrage</strong> : <code>depends_on</code> seul garantit l'ordre de lancement, pas que le service soit prêt ; avec <code>condition: service_healthy</code>, Compose attend le healthcheck.</li>
+<li><strong>Politique de redémarrage</strong> : <code>no</code>, <code>on-failure</code>, <code>always</code>, <code>unless-stopped</code>.</li>
+<li><strong>Configuration par environnement</strong> : variables <code>${VAR}</code>, fichier <code>.env</code>, fichiers de surcharge (<code>compose.override.yaml</code>), profils.</li>
+<li><strong>Healthcheck</strong> : une commande exécutée régulièrement ; le conteneur passe <code>healthy</code> ou <code>unhealthy</code>. Distinguer « le processus vit » et « le service est prêt à répondre » prépare les probes de Kubernetes.</li>
+</ul>
+<h4>Les limites de Compose</h4>
+<p>Compose pilote <strong>un seul hôte</strong>. Si la machine tombe, tout tombe. Il ne répartit pas la charge entre machines, ne replace pas un conteneur sur un autre nœud, ne fait pas d'autoscaling ni de déploiement progressif avec retour arrière, et sa gestion des secrets reste basique. Ces manques motivent la partie 2.</p>
+<p>Compose reste l'outil idéal pour le développement local, les tests et les petites applications mono-serveur. Dans OrchestLab, c'est la cible « DEV • TEST ».</p>
+</section>
+
+<!-- ============ PARTIE 2 ============ -->
+<div class="part"><div class="part-head"><span class="num">Partie 2</span><h2>L'orchestration avec Kubernetes</h2></div></div>
+
+<section class="chap" id="ch6">
+<p class="eyebrow">Chapitre 6</p>
+<h3>Pourquoi orchestrer : le modèle déclaratif</h3>
+<p class="lead">Un orchestrateur fait tourner des conteneurs sur un ensemble de machines comme s'il s'agissait d'un seul ordinateur, et maintient en permanence l'état que l'on a décrit. Kubernetes (souvent abrégé K8s : K, 8 lettres, s) est devenu le standard de fait, porté par la Cloud Native Computing Foundation.</p>
+<h4>Ce qu'un orchestrateur apporte</h4>
+<ul>
+<li><strong>Planification</strong> : choisir sur quel nœud lancer chaque conteneur selon les ressources disponibles et les contraintes.</li>
+<li><strong>Auto-réparation</strong> : relancer un conteneur qui plante, replacer les charges d'un nœud qui disparaît.</li>
+<li><strong>Mise à l'échelle</strong> : ajouter ou retirer des instances, manuellement ou automatiquement.</li>
+<li><strong>Découverte de services et répartition de charge</strong> : un nom stable devant des instances qui changent.</li>
+<li><strong>Déploiements progressifs</strong> et retour arrière.</li>
+<li><strong>Gestion de la configuration et des secrets</strong>, du stockage persistant, des droits.</li>
+</ul>
+<h4>Impératif contre déclaratif</h4>
+<ul>
+<li><strong>Impératif</strong> : on donne des ordres (« lance 3 conteneurs », « arrête celui-ci »). Si un conteneur meurt ensuite, personne ne le relance.</li>
+<li><strong>Déclaratif</strong> : on décrit l'<strong>état désiré</strong> (« je veux 3 réplicas de l'API en version 0.3.0 ») dans un manifeste YAML. Le système compare en permanence l'état désiré et l'<strong>état observé</strong>, et agit pour réduire l'écart.</li>
+</ul>
+<h4>La boucle de réconciliation</h4>
+<p>C'est le cœur de Kubernetes. Chaque contrôleur exécute sans fin la même boucle :</p>
+<ol>
+<li><strong>Observer</strong> l'état réel du cluster (via l'API server).</li>
+<li><strong>Comparer</strong> avec l'état désiré enregistré.</li>
+<li><strong>Agir</strong> pour converger (créer un pod, en supprimer un, mettre à jour un endpoint).</li>
+</ol>
+<p>Exemple : un Deployment demande 3 réplicas, un nœud tombe et 1 pod disparaît. Le contrôleur observe 2 pods, en veut 3, en crée un nouveau sur un nœud sain. Personne n'est intervenu.</p>
+<h4>Conséquences pratiques</h4>
+<ul>
+<li>On ne « répare » pas un pod : on le supprime, il est recréé.</li>
+<li>Les manifestes deviennent la source de vérité et se versionnent dans Git (base de l'approche <strong>GitOps</strong> avec Argo CD ou Flux).</li>
+<li>Une modification manuelle non reportée dans les manifestes sera écrasée ou perdue.</li>
+</ul>
+<div class="note"><p><strong>Le lien avec OrchestLab</strong> : l'AppSpec du projet est un état désiré neutre ; chaque adapter le traduit en état désiré propre à un moteur. Compose fait une réconciliation ponctuelle au moment du <code>up</code> ; Kubernetes la fait en continu. C'est une différence de nature, pas seulement d'échelle.</p></div>
+</section>
+
+<section class="chap" id="ch7">
+<p class="eyebrow">Chapitre 7</p>
+<h3>Architecture de Kubernetes</h3>
+<p class="lead">Un cluster Kubernetes se compose d'un <strong>control plane</strong>, qui décide, et de <strong>nœuds de travail</strong> (workers), qui exécutent les conteneurs. Tous les composants communiquent exclusivement à travers l'API server.</p>
+<figure>
+<div class="fig">
+<svg viewBox="0 0 760 568" role="img" aria-label="Tout passe par l'API server : le control plane décide, les nœuds exécutent">
+<defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="h" x="24" y="34">Tout passe par l'API server : le control plane décide, les nœuds exécutent</text>
+<rect class="grp" x="216" y="64" width="520" height="192" rx="8"/><text class="g" x="232" y="88">Control plane</text>
+<rect class="grp" x="24" y="304" width="348" height="240" rx="8"/><text class="g" x="356" y="328" text-anchor="end">Nœud worker 1</text>
+<rect class="grp" x="388" y="304" width="348" height="240" rx="8"/><text class="g" x="720" y="328" text-anchor="end">Nœud worker 2</text>
+<g class="ln">
+<path d="M184 132H232" marker-end="url(#ar1)"/>
+<path d="M432 124H520" marker-start="url(#ar1)" marker-end="url(#ar1)"/>
+<path d="M332 184V160" marker-end="url(#ar1)"/>
+<path d="M520 212H452V148H432" marker-end="url(#ar1)"/>
+<path d="M232 150H200V280H115V344" marker-start="url(#ar1)" marker-end="url(#ar1)"/>
+<path d="M200 280H479V344" marker-end="url(#ar1)"/>
+<path d="M115 400V416" marker-end="url(#ar1)"/><path d="M479 400V416" marker-end="url(#ar1)"/>
+<path d="M115 472V488" marker-end="url(#ar1)"/><path d="M479 472V488" marker-end="url(#ar1)"/>
+</g>
+<text class="s" x="500" y="284">les kubelets observent l'API</text>
+<rect class="bx" x="24" y="104" width="160" height="56" rx="8"/><text class="t" x="104" y="128" text-anchor="middle">kubectl</text><text class="s" x="104" y="144" text-anchor="middle">utilisateur, CI</text>
+<rect class="key" x="232" y="104" width="200" height="56" rx="8"/><text class="t" x="332" y="128" text-anchor="middle">kube-apiserver</text><text class="s" x="332" y="144" text-anchor="middle">point d'entrée unique</text>
+<rect class="bx" x="520" y="104" width="200" height="56" rx="8"/><text class="t" x="620" y="128" text-anchor="middle">etcd</text><text class="s" x="620" y="144" text-anchor="middle">état du cluster</text>
+<rect class="bx" x="232" y="184" width="200" height="56" rx="8"/><text class="t" x="332" y="208" text-anchor="middle">kube-scheduler</text><text class="s" x="332" y="224" text-anchor="middle">place les pods</text>
+<rect class="bx" x="520" y="184" width="200" height="56" rx="8"/><text class="t" x="620" y="208" text-anchor="middle">controller-manager</text><text class="s" x="620" y="224" text-anchor="middle">boucles de réconciliation</text>
+<rect class="bx" x="40" y="344" width="150" height="56" rx="8"/><text class="t" x="115" y="368" text-anchor="middle">kubelet</text><text class="s" x="115" y="384" text-anchor="middle">lance les pods</text>
+<rect class="bx" x="206" y="344" width="150" height="56" rx="8"/><text class="t" x="281" y="368" text-anchor="middle">kube-proxy</text><text class="s" x="281" y="384" text-anchor="middle">règles des Services</text>
+<rect class="bx" x="40" y="416" width="150" height="56" rx="8"/><text class="t" x="115" y="440" text-anchor="middle">containerd</text><text class="s" x="115" y="456" text-anchor="middle">runtime (CRI)</text>
+<rect class="bx" x="206" y="416" width="150" height="56" rx="8"/><text class="t" x="281" y="440" text-anchor="middle">CNI</text><text class="s" x="281" y="456" text-anchor="middle">réseau des pods</text>
+<rect class="base" x="40" y="488" width="96" height="40" rx="8"/><rect class="base" x="150" y="488" width="96" height="40" rx="8"/><rect class="base" x="260" y="488" width="96" height="40" rx="8"/>
+<text class="n" x="88" y="512" text-anchor="middle">Pod</text><text class="n" x="198" y="512" text-anchor="middle">Pod</text><text class="n" x="308" y="512" text-anchor="middle">Pod</text>
+<rect class="bx" x="404" y="344" width="150" height="56" rx="8"/><text class="t" x="479" y="368" text-anchor="middle">kubelet</text><text class="s" x="479" y="384" text-anchor="middle">lance les pods</text>
+<rect class="bx" x="570" y="344" width="150" height="56" rx="8"/><text class="t" x="645" y="368" text-anchor="middle">kube-proxy</text><text class="s" x="645" y="384" text-anchor="middle">règles des Services</text>
+<rect class="bx" x="404" y="416" width="150" height="56" rx="8"/><text class="t" x="479" y="440" text-anchor="middle">containerd</text><text class="s" x="479" y="456" text-anchor="middle">runtime (CRI)</text>
+<rect class="bx" x="570" y="416" width="150" height="56" rx="8"/><text class="t" x="645" y="440" text-anchor="middle">CNI</text><text class="s" x="645" y="456" text-anchor="middle">réseau des pods</text>
+<rect class="base" x="404" y="488" width="96" height="40" rx="8"/><rect class="base" x="514" y="488" width="96" height="40" rx="8"/><rect class="base" x="624" y="488" width="96" height="40" rx="8"/>
+<text class="n" x="452" y="512" text-anchor="middle">Pod</text><text class="n" x="562" y="512" text-anchor="middle">Pod</text><text class="n" x="672" y="512" text-anchor="middle">Pod</text>
+</svg>
+</div>
+<figcaption>kubectl, le scheduler, le controller-manager et les kubelets ne se parlent jamais directement : tous lisent et écrivent l'état via l'API server, seul à accéder à etcd.</figcaption>
+</figure>
+<h4>Le control plane</h4>
+<div class="tbl"><table>
+<thead><tr><th>Composant</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td>kube-apiserver</td><td>point d'entrée unique : authentifie, autorise, valide toute requête (kubectl, contrôleurs, kubelets) et lit/écrit l'état dans etcd</td></tr>
+<tr><td>etcd</td><td>base clé-valeur distribuée et cohérente qui stocke tout l'état du cluster ; à sauvegarder impérativement</td></tr>
+<tr><td>kube-scheduler</td><td>choisit un nœud pour chaque pod non encore placé (ressources, affinités, taints)</td></tr>
+<tr><td>kube-controller-manager</td><td>exécute les contrôleurs (Deployment, ReplicaSet, Node, Job…) qui réconcilient l'état</td></tr>
+<tr><td>cloud-controller-manager</td><td>interface avec un fournisseur cloud (load balancers, disques) ; absent sur Proxmox</td></tr>
+</tbody></table></div>
+<h4>Chaque nœud</h4>
+<div class="tbl"><table>
+<thead><tr><th>Composant</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td>kubelet</td><td>agent du nœud : reçoit les pods qui lui sont attribués, les fait démarrer via le runtime, exécute les probes, remonte l'état</td></tr>
+<tr><td>runtime de conteneurs</td><td>containerd ou CRI-O, appelé par le kubelet via l'interface CRI</td></tr>
+<tr><td>kube-proxy</td><td>programme les règles réseau (iptables, IPVS ou nftables) qui implémentent les Services</td></tr>
+<tr><td>plugin CNI</td><td>donne une IP à chaque pod et relie les pods entre nœuds (Flannel, Calico, Cilium)</td></tr>
+</tbody></table></div>
+<p><strong>Add-ons indispensables</strong> : CoreDNS (résolution des noms de Services), un contrôleur Ingress, metrics-server (consommation CPU/mémoire).</p>
+<h4>Ce qui se passe lors d'un <code>kubectl apply</code></h4>
+<ol>
+<li>kubectl envoie le manifeste du Deployment à l'API server, qui l'authentifie, l'autorise (RBAC), le valide et l'enregistre dans etcd.</li>
+<li>Le contrôleur Deployment voit le nouvel objet et crée un ReplicaSet ; le contrôleur ReplicaSet crée 3 objets Pod, encore sans nœud.</li>
+<li>Le scheduler voit ces pods non placés, choisit un nœud pour chacun et enregistre ce choix.</li>
+<li>Le kubelet de chaque nœud concerné voit qu'un pod lui est attribué, demande au runtime de tirer l'image et de lancer les conteneurs, le CNI configure le réseau.</li>
+<li>Le kubelet remonte l'état <code>Running</code> ; les probes indiquent quand le pod est prêt et il est ajouté aux endpoints du Service.</li>
+</ol>
+<p>Aucun composant ne donne d'ordre direct à un autre : chacun observe l'API server et agit sur ce qui le concerne. Cette architecture rend le système robuste : si le scheduler redémarre, il reprend simplement sa boucle.</p>
+<h4>Haute disponibilité</h4>
+<p>En production, le control plane est répliqué sur 3 nœuds (nombre impair, car etcd a besoin d'un quorum : une majorité doit rester joignable). Un cluster à 3 membres etcd tolère la perte d'un membre. Dans le lab, un seul control plane suffit, en sachant que sa perte bloque toute modification du cluster mais n'arrête pas les pods déjà lancés.</p>
+</section>
+
+<section class="chap" id="ch8">
+<p class="eyebrow">Chapitre 8</p>
+<h3>Les objets Kubernetes</h3>
+<p class="lead">Tout dans Kubernetes est un objet de l'API, décrit en YAML avec quatre champs : <code>apiVersion</code>, <code>kind</code>, <code>metadata</code> (nom, namespace, labels) et <code>spec</code> (état désiré). Le système y ajoute <code>status</code> (état observé).</p>
+<h4>Le Pod, unité de base</h4>
+<p>Un Pod est le plus petit objet déployable : un ou plusieurs conteneurs qui partagent la même IP, les mêmes ports et peuvent partager des volumes. On met plusieurs conteneurs dans un pod seulement s'ils sont indissociables (un sidecar de logs ou un proxy). Un pod est éphémère : on ne le crée presque jamais directement, on le fait gérer par un contrôleur.</p>
+<h4>Les contrôleurs de charge de travail</h4>
+<div class="tbl"><table>
+<thead><tr><th>Objet</th><th>Garantit</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td>ReplicaSet</td><td>N copies identiques d'un pod</td><td>rarement manipulé directement</td></tr>
+<tr><td>Deployment</td><td>gère des ReplicaSets : mises à jour progressives, historique, retour arrière</td><td>applications sans état (API, frontend)</td></tr>
+<tr><td>StatefulSet</td><td>pods avec identité stable (<code>db-0</code>, <code>db-1</code>), ordre de démarrage, un volume par pod</td><td>bases de données, systèmes distribués</td></tr>
+<tr><td>DaemonSet</td><td>un pod sur chaque nœud</td><td>agents de logs, monitoring, CNI</td></tr>
+<tr><td>Job / CronJob</td><td>exécution jusqu'au succès / planifiée</td><td>migrations, sauvegardes, traitements batch</td></tr>
+</tbody></table></div>
+<h4>Labels et sélecteurs</h4>
+<p>Les <strong>labels</strong> sont des paires clé-valeur attachées aux objets (<code>app: api</code>, <code>tier: backend</code>). Les <strong>sélecteurs</strong> permettent à un objet d'en désigner d'autres : un Deployment retrouve ses pods, un Service choisit les pods vers lesquels envoyer le trafic. C'est un couplage lâche : aucun objet ne pointe vers un autre par son nom. Une erreur de label est une cause fréquente de « Service sans endpoints ».</p>
+<h4>Exposer : Service et Ingress</h4>
+<div class="tbl"><table>
+<thead><tr><th>Type de Service</th><th>Accessible depuis</th><th>Principe</th></tr></thead>
+<tbody>
+<tr><td>ClusterIP (défaut)</td><td>l'intérieur du cluster</td><td>IP virtuelle stable et nom DNS devant les pods</td></tr>
+<tr><td>NodePort</td><td>l'extérieur, via <code>IP_nœud:30000-32767</code></td><td>ouvre le même port sur tous les nœuds</td></tr>
+<tr><td>LoadBalancer</td><td>l'extérieur, via une IP dédiée</td><td>demande un répartiteur au cloud (ou MetalLB, ServiceLB de k3s en local)</td></tr>
+<tr><td>Headless (<code>clusterIP: None</code>)</td><td>l'intérieur</td><td>pas d'IP virtuelle, DNS vers chaque pod (StatefulSet)</td></tr>
+</tbody></table></div>
+<p>Un <strong>Ingress</strong> décrit un routage HTTP/HTTPS par nom d'hôte et chemin (<code>shop.lab.local/api</code> → Service <code>api</code>) et la terminaison TLS. Il ne fait rien seul : il faut un <strong>contrôleur Ingress</strong> (Traefik, ingress-nginx) qui applique ces règles. L'API <strong>Gateway</strong>, plus récente et plus riche, est appelée à lui succéder.</p>
+<h4>Configuration</h4>
+<ul>
+<li><strong>ConfigMap</strong> : paramètres non sensibles, injectés en variables d'environnement ou en fichiers montés.</li>
+<li><strong>Secret</strong> : valeurs sensibles, mêmes modes d'injection. Par défaut, un Secret n'est qu'encodé en base64 dans etcd, pas chiffré : il faut activer le chiffrement au repos et restreindre son accès par RBAC.</li>
+</ul>
+<h4>Organisation</h4>
+<ul>
+<li><strong>Namespace</strong> : cloisonnement logique du cluster (<code>shop</code>, <code>monitoring</code>), périmètre des droits RBAC, des quotas et des politiques réseau. Ce n'est pas une frontière de sécurité forte à lui seul.</li>
+<li><strong>ResourceQuota</strong> et <strong>LimitRange</strong> : plafonds de ressources par namespace et valeurs par défaut.</li>
+</ul>
+<h4>Exemple minimal</h4>
+<div class="codewrap"><pre><code>apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+  namespace: shop
+spec:
+  replicas: 3
+  selector:
+    matchLabels: { app: api }
+  template:
+    metadata:
+      labels: { app: api }
+    spec:
+      containers:
+        - name: api
+          image: registry.lab.local/shop/api:0.3.0
+          ports: [{ containerPort: 8080 }]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+  namespace: shop
+spec:
+  selector: { app: api }
+  ports: [{ port: 8080, targetPort: 8080 }]</code></pre></div>
+<p>Commandes à connaître : <code>kubectl get</code>, <code>describe</code>, <code>logs</code>, <code>exec</code>, <code>apply -f</code>, <code>delete</code>, <code>explain</code> (documentation intégrée des champs), <code>get events --sort-by=.lastTimestamp</code>.</p>
+</section>
+
+<section class="chap" id="ch9">
+<p class="eyebrow">Chapitre 9</p>
+<h3>Réseau et stockage dans Kubernetes</h3>
+<p class="lead">Kubernetes impose un réseau plat où chaque pod a sa propre IP et peut joindre tous les autres sans NAT, et un modèle de stockage qui sépare la demande de volume de sa fourniture.</p>
+<h4>Le modèle réseau</h4>
+<ol>
+<li>Chaque pod reçoit une IP unique dans le cluster.</li>
+<li>Tout pod peut joindre tout autre pod, quel que soit son nœud, sans NAT.</li>
+<li>Les conteneurs d'un même pod communiquent via <code>localhost</code>.</li>
+</ol>
+<p>Kubernetes ne réalise pas lui-même ce réseau : il délègue au <strong>plugin CNI</strong> (Container Network Interface). Flannel (défaut de k3s) crée un réseau overlay simple via VXLAN ; Calico et Cilium ajoutent le routage avancé et surtout l'application des <strong>NetworkPolicies</strong>. Un CNI qui ne gère pas les NetworkPolicies les ignore silencieusement, un piège à connaître (k3s embarque un contrôleur qui les applique).</p>
+<h4>Services et DNS</h4>
+<p>Les IP de pods changent à chaque recréation. Un Service fournit une IP virtuelle stable ; <strong>kube-proxy</strong> programme sur chaque nœud les règles qui redirigent le trafic vers les pods prêts, listés dans les objets <strong>EndpointSlice</strong>.</p>
+<p><strong>CoreDNS</strong> donne un nom à chaque Service : <code>api</code> depuis le même namespace, <code>api.shop</code> depuis un autre, ou le nom complet <code>api.shop.svc.cluster.local</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Flux</th><th>Mécanisme</th></tr></thead>
+<tbody>
+<tr><td>conteneur ↔ conteneur dans un pod</td><td><code>localhost</code></td></tr>
+<tr><td>pod ↔ pod</td><td>IP de pod via le CNI</td></tr>
+<tr><td>pod → service</td><td>IP virtuelle du Service + DNS, via kube-proxy</td></tr>
+<tr><td>extérieur → service</td><td>NodePort, LoadBalancer ou Ingress</td></tr>
+</tbody></table></div>
+<h4>NetworkPolicies</h4>
+<p>Par défaut, tout pod peut parler à tout pod : le réseau est ouvert. Une NetworkPolicy sélectionne des pods par label et définit les flux entrants (ingress) et sortants (egress) autorisés. Bonne pratique : une politique « tout refuser » par namespace, puis des autorisations explicites (frontend → API → base). C'est l'équivalent de la micro-segmentation.</p>
+<h4>Le stockage</h4>
+<div class="tbl"><table>
+<thead><tr><th>Objet</th><th>Qui le gère</th><th>Rôle</th></tr></thead>
+<tbody>
+<tr><td>PersistentVolume (PV)</td><td>l'administrateur ou le provisionneur</td><td>un volume réel (disque local, NFS, Ceph, disque cloud)</td></tr>
+<tr><td>PersistentVolumeClaim (PVC)</td><td>le développeur</td><td>une demande : « 5 Gi en lecture-écriture »</td></tr>
+<tr><td>StorageClass</td><td>l'administrateur</td><td>un type de stockage capable de créer des PV à la demande (provisionnement dynamique)</td></tr>
+</tbody></table></div>
+<p>Le pod référence un PVC, jamais un disque. L'application reste ainsi portable : le même manifeste fonctionne sur un cluster cloud ou sur Proxmox, seule la StorageClass change. Les pilotes de stockage suivent le standard <strong>CSI</strong>.</p>
+<p><strong>Modes d'accès</strong> : <code>ReadWriteOnce</code> (un nœud à la fois, le cas d'une base), <code>ReadOnlyMany</code>, <code>ReadWriteMany</code> (plusieurs nœuds, NFS ou CephFS). <strong>Politique de récupération</strong> : <code>Delete</code> supprime le volume avec le PVC, <code>Retain</code> le conserve.</p>
+<div class="note"><p><strong>Cas du lab</strong> : k3s fournit la StorageClass <code>local-path</code>, qui crée un répertoire sur le disque d'un nœud. Simple, mais le volume est lié à ce nœud : si le nœud tombe, la base ne peut pas redémarrer ailleurs. En production, on utilise un stockage répliqué (Longhorn, Ceph, ou le stockage du cloud).</p></div>
+</section>
+
+<section class="chap" id="ch10">
+<p class="eyebrow">Chapitre 10</p>
+<h3>K8s, K3s et les autres distributions</h3>
+<p class="lead">Kubernetes est un ensemble de composants open source, pas un produit prêt à l'emploi ; une <strong>distribution</strong> les assemble avec un runtime, un réseau, un stockage et un installateur. k3s est une distribution Kubernetes complète et certifiée conforme, allégée pour être simple à installer et sobre en ressources.</p>
+<h4>Ce que « certifiée conforme » veut dire</h4>
+<p>La CNCF fait passer une batterie de tests de conformité. Une distribution certifiée expose la même API : un manifeste qui fonctionne sur k3s fonctionne sur un cluster kubeadm ou sur un service managé. Tout ce qui est appris sur k3s vaut pour Kubernetes.</p>
+<h4>Kubernetes « vanilla » contre k3s</h4>
+<div class="tbl"><table>
+<thead><tr><th>Aspect</th><th>Kubernetes avec kubeadm</th><th>k3s</th></tr></thead>
+<tbody>
+<tr><td>Livraison</td><td>plusieurs binaires et composants en pods statiques</td><td>un binaire unique de quelques dizaines de Mo</td></tr>
+<tr><td>Base d'état</td><td>etcd</td><td>SQLite par défaut (un seul serveur) ; etcd embarqué pour la haute disponibilité ; ou MySQL/PostgreSQL externe</td></tr>
+<tr><td>Runtime</td><td>à installer (containerd)</td><td>containerd embarqué</td></tr>
+<tr><td>Réseau (CNI)</td><td>à choisir et installer (Calico, Cilium…)</td><td>Flannel embarqué + contrôleur de NetworkPolicies</td></tr>
+<tr><td>Ingress</td><td>à installer</td><td>Traefik embarqué</td></tr>
+<tr><td>LoadBalancer hors cloud</td><td>à installer (MetalLB)</td><td>ServiceLB embarqué</td></tr>
+<tr><td>Stockage</td><td>à installer</td><td>local-path-provisioner embarqué</td></tr>
+<tr><td>Métriques</td><td>à installer</td><td>metrics-server embarqué</td></tr>
+<tr><td>Ressources minimales</td><td>environ 2 vCPU et 2 Go par nœud de control plane</td><td>fonctionne sur 1 vCPU et 512 Mo à 1 Go (Raspberry Pi, edge)</td></tr>
+<tr><td>Vocabulaire</td><td>control plane / worker</td><td>server / agent</td></tr>
+<tr><td>Usage typique</td><td>apprendre en profondeur, production sur mesure</td><td>edge, IoT, labs, CI, petites productions</td></tr>
+</tbody></table></div>
+<p>Chaque composant embarqué de k3s peut être désactivé (<code>--disable traefik</code>) et remplacé par un autre : on peut par exemple installer Cilium à la place de Flannel.</p>
+<h4>Pédagogiquement : quel choix ?</h4>
+<ul>
+<li><strong>k3s</strong> pour le parcours : le cluster est prêt en quelques minutes, le temps va aux objets Kubernetes, à l'exploitation et à la sécurité.</li>
+<li><strong>kubeadm</strong> pour comprendre le démarrage d'un cluster de l'intérieur : certificats, pods statiques, choix du CNI. Il peut faire l'objet d'une démonstration ou d'un TD optionnel (chapitre 11).</li>
+</ul>
+<h4>Le paysage des distributions</h4>
+<div class="tbl"><table>
+<thead><tr><th>Famille</th><th>Exemples</th><th>Quand</th></tr></thead>
+<tbody>
+<tr><td>Poste du développeur</td><td>kind, minikube, k3d, Docker Desktop</td><td>tests locaux jetables</td></tr>
+<tr><td>Légères</td><td>k3s, k0s, MicroK8s</td><td>edge, labs, petits clusters</td></tr>
+<tr><td>Installateurs de référence</td><td>kubeadm</td><td>clusters sur mesure, préparation au CKA</td></tr>
+<tr><td>Orientées entreprise</td><td>RKE2 (durcie, conformité CIS par défaut), OpenShift, Talos Linux</td><td>production sur site</td></tr>
+<tr><td>Services managés</td><td>AKS (Azure), EKS (AWS), GKE (Google)</td><td>le fournisseur opère le control plane</td></tr>
+</tbody></table></div>
+<p>Dans un service managé, le fournisseur gère control plane, etcd et mises à jour ; l'équipe ne gère que ses nœuds et ses charges. C'est le contexte le plus fréquent pour un futur architecte cloud, et tout ce qui est vu ici s'y applique.</p>
+</section>
+
+<section class="chap" id="ch11">
+<p class="eyebrow">Chapitre 11</p>
+<h3>Mettre en place un cluster</h3>
+<p class="lead">Quelle que soit la distribution, monter un cluster suit les mêmes étapes : préparer des machines saines, installer le control plane, joindre les nœuds, ajouter réseau et services de base, puis vérifier. k3s automatise presque tout ; kubeadm rend chaque étape visible.</p>
+<h4>Préparer l'infrastructure Proxmox</h4>
+<ol>
+<li>Créer un template Ubuntu Server avec cloud-init et l'agent QEMU, type de CPU <code>host</code>.</li>
+<li>Cloner une VM par nœud ; IP fixes et noms résolvables (DNS ou <code>/etc/hosts</code>) ; horloge synchronisée (NTP), indispensable aux certificats et à etcd.</li>
+<li>Dimensionner : 2 vCPU et 2 à 4 Go pour le control plane, 2 vCPU et 4 Go par worker pour le lab.</li>
+<li>Ouvrir les flux entre nœuds (voir tableau) et prendre un snapshot avant chaque étape majeure.</li>
+</ol>
+<div class="tbl"><table>
+<thead><tr><th>Port</th><th>Protocole</th><th>Usage</th></tr></thead>
+<tbody>
+<tr><td>6443</td><td>TCP</td><td>API server</td></tr>
+<tr><td>2379-2380</td><td>TCP</td><td>etcd (control plane, et k3s en haute disponibilité)</td></tr>
+<tr><td>10250</td><td>TCP</td><td>API du kubelet</td></tr>
+<tr><td>8472</td><td>UDP</td><td>VXLAN de Flannel (k3s)</td></tr>
+<tr><td>30000-32767</td><td>TCP</td><td>Services NodePort</td></tr>
+</tbody></table></div>
+<h4>Voie 1 — k3s (utilisée dans les TD)</h4>
+<div class="codewrap"><pre><code><span class="c"># Sur le server (control plane)</span>
+curl -sfL https://get.k3s.io | sh -
+sudo cat /var/lib/rancher/k3s/server/node-token
+
+<span class="c"># Sur chaque agent (worker)</span>
+curl -sfL https://get.k3s.io | K3S_URL=https://k3s-cp:6443 K3S_TOKEN=&lt;jeton&gt; sh -
+
+<span class="c"># Vérification depuis le server</span>
+sudo k3s kubectl get nodes -o wide</code></pre></div>
+<p>Le script installe le binaire, crée un service systemd (<code>k3s</code> ou <code>k3s-agent</code>) et écrit le kubeconfig dans <code>/etc/rancher/k3s/k3s.yaml</code>. Options courantes : <code>--disable traefik</code>, <code>--flannel-backend</code>, <code>--secrets-encryption</code>, <code>--write-kubeconfig-mode 644</code> (lab uniquement). La configuration se place de préférence dans <code>/etc/rancher/k3s/config.yaml</code>. Pour la haute disponibilité : premier server lancé avec <code>--cluster-init</code> (etcd embarqué), deux autres servers qui le rejoignent.</p>
+<h4>Voie 2 — kubeadm (démonstration ou TD optionnel)</h4>
+<ol>
+<li><strong>Prérequis système</strong> sur chaque nœud : désactiver le swap (ou le configurer explicitement pour le kubelet) ; charger les modules <code>overlay</code> et <code>br_netfilter</code> ; activer <code>net.ipv4.ip_forward</code> et <code>net.bridge.bridge-nf-call-iptables</code>.</li>
+<li><strong>Runtime</strong> : installer containerd, générer sa configuration et activer <code>SystemdCgroup = true</code> pour aligner le pilote cgroup avec le kubelet.</li>
+<li><strong>Paquets</strong> : installer <code>kubeadm</code>, <code>kubelet</code>, <code>kubectl</code> depuis le dépôt officiel <code>pkgs.k8s.io</code> et bloquer leurs mises à jour automatiques.</li>
+<li><strong>Initialiser</strong> sur le control plane : <code>kubeadm init --pod-network-cidr=10.244.0.0/16</code>. kubeadm génère l'autorité de certification, les certificats, lance etcd, l'API server, le scheduler et le controller-manager en <strong>pods statiques</strong> (manifestes dans <code>/etc/kubernetes/manifests</code>).</li>
+<li><strong>kubeconfig</strong> : copier <code>/etc/kubernetes/admin.conf</code> vers <code>~/.kube/config</code>.</li>
+<li><strong>CNI</strong> : installer Calico ou Flannel. Tant qu'il manque, les nœuds restent <code>NotReady</code> et CoreDNS en attente : bon moment pédagogique.</li>
+<li><strong>Joindre</strong> les workers avec la commande <code>kubeadm join</code> affichée (jeton et empreinte de l'autorité de certification).</li>
+<li><strong>Compléter</strong> : metrics-server, un contrôleur Ingress, un provisionneur de stockage.</li>
+</ol>
+<h4>Vérifier un cluster</h4>
+<ul>
+<li><code>kubectl get nodes</code> : tous <code>Ready</code>.</li>
+<li><code>kubectl get pods -A</code> : composants système <code>Running</code>.</li>
+<li>Déployer un pod de test, le joindre par un Service et par son nom DNS.</li>
+<li><code>kubectl cluster-info</code> et <code>kubectl get --raw='/readyz?verbose'</code>.</li>
+</ul>
+<h4>Le kubeconfig</h4>
+<p>Fichier qui contient les <strong>clusters</strong> (adresse de l'API, certificat de l'autorité), les <strong>utilisateurs</strong> (certificat client ou jeton) et les <strong>contextes</strong> (association cluster + utilisateur + namespace). <code>kubectl config get-contexts</code> et <code>use-context</code> permettent de passer d'un cluster à l'autre. Le kubeconfig administrateur donne tous les droits : il se protège comme une clé privée.</p>
+<h4>Maintenir</h4>
+<ul>
+<li><strong>Sauvegarder etcd</strong> : <code>k3s etcd-snapshot save</code> (etcd embarqué) ou copie de la base SQLite ; <code>etcdctl snapshot save</code> avec kubeadm. Sans sauvegarde d'etcd, la perte du control plane signifie la perte de tout l'état.</li>
+<li><strong>Mettre à jour</strong> une version mineure à la fois, control plane d'abord, puis les nœuds un par un après <code>kubectl drain</code> (évacuation des pods) et <code>kubectl uncordon</code>.</li>
+<li><strong>Snapshots Proxmox</strong> avant chaque mise à jour, en complément et non en remplacement de la sauvegarde d'etcd.</li>
+</ul>
+</section>
+
+<section class="chap" id="ch12">
+<p class="eyebrow">Chapitre 12</p>
+<h3>Exploiter : santé, ressources, scaling, déploiements</h3>
+<p class="lead">Exploiter une application dans Kubernetes, c'est donner au cluster les informations dont il a besoin pour décider seul : est-ce que le pod va bien, de quoi a-t-il besoin, combien en faut-il, comment le remplacer.</p>
+<h4>Les probes</h4>
+<div class="tbl"><table>
+<thead><tr><th>Probe</th><th>Question posée</th><th>Si elle échoue</th></tr></thead>
+<tbody>
+<tr><td>startupProbe</td><td>l'application a-t-elle fini de démarrer ?</td><td>les autres probes attendent ; au-delà du délai, redémarrage</td></tr>
+<tr><td>livenessProbe</td><td>le processus est-il encore vivant ?</td><td>le kubelet redémarre le conteneur</td></tr>
+<tr><td>readinessProbe</td><td>peut-il servir du trafic maintenant ?</td><td>le pod est retiré des endpoints du Service, sans redémarrage</td></tr>
+</tbody></table></div>
+<p>Méthodes : requête HTTP, connexion TCP, commande, gRPC. Erreur classique : une liveness qui vérifie la base de données. Si la base tombe, tous les pods API redémarrent en boucle sans rien résoudre. La dépendance externe se vérifie dans la readiness.</p>
+<h4>Requests, limits et qualité de service</h4>
+<ul>
+<li><strong>requests</strong> : ressources réservées, utilisées par le scheduler pour placer le pod.</li>
+<li><strong>limits</strong> : plafond. Au-delà de la limite mémoire, le conteneur est tué (<code>OOMKilled</code>) ; au-delà de la limite CPU, il est ralenti (throttling).</li>
+</ul>
+<p>Unités : CPU en millicores (<code>250m</code> = un quart de cœur), mémoire en <code>Mi</code> / <code>Gi</code>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Classe QoS</th><th>Condition</th><th>Éviction sous pression</th></tr></thead>
+<tbody>
+<tr><td>Guaranteed</td><td>requests = limits pour tous les conteneurs</td><td>évincé en dernier</td></tr>
+<tr><td>Burstable</td><td>requests définies, inférieures aux limits</td><td>intermédiaire</td></tr>
+<tr><td>BestEffort</td><td>aucune request ni limit</td><td>évincé en premier</td></tr>
+</tbody></table></div>
+<h4>Mise à l'échelle</h4>
+<ul>
+<li><strong>Manuelle</strong> : <code>kubectl scale deployment api --replicas=5</code>.</li>
+<li><strong>HorizontalPodAutoscaler (HPA)</strong> : ajuste le nombre de réplicas selon une métrique (CPU, mémoire, métrique applicative). Il calcule l'utilisation par rapport aux <strong>requests</strong> : sans requests, il ne fonctionne pas. Il nécessite metrics-server.</li>
+<li><strong>VerticalPodAutoscaler</strong> : ajuste les requests elles-mêmes.</li>
+<li><strong>Autoscaling de cluster</strong> : ajoute des nœuds quand des pods ne trouvent plus de place (surtout dans le cloud).</li>
+</ul>
+<h4>Placement</h4>
+<p><code>nodeSelector</code> et affinités pour attirer des pods vers certains nœuds ; anti-affinité et <code>topologySpreadConstraints</code> pour répartir les réplicas ; <strong>taints et tolerations</strong> pour réserver des nœuds (c'est ainsi que le control plane refuse les charges applicatives) ; <code>PodDisruptionBudget</code> pour garder un minimum de pods pendant une maintenance.</p>
+<h4>Stratégies de déploiement</h4>
+<div class="tbl"><table>
+<thead><tr><th>Stratégie</th><th>Principe</th><th>Coupure</th><th>Retour arrière</th></tr></thead>
+<tbody>
+<tr><td>Recreate</td><td>tout arrêter puis tout relancer</td><td>oui</td><td>redéploiement</td></tr>
+<tr><td>RollingUpdate (défaut)</td><td>remplacement progressif (<code>maxSurge</code>, <code>maxUnavailable</code>)</td><td>non</td><td><code>kubectl rollout undo</code></td></tr>
+<tr><td>Blue/green</td><td>deux versions complètes, bascule du trafic</td><td>non</td><td>rebascule immédiate</td></tr>
+<tr><td>Canary</td><td>une petite part du trafic vers la nouvelle version</td><td>non</td><td>on coupe le canary</td></tr>
+</tbody></table></div>
+<p>Les deux dernières ne sont pas natives : elles s'obtiennent avec plusieurs Deployments et le routage (Ingress, Gateway API) ou des outils comme Argo Rollouts. Avec un RollingUpdate et une readinessProbe correcte, une image défectueuse bloque le déploiement au lieu de tout casser : c'est l'incident 06.</p>
+<h4>Packaging</h4>
+<ul>
+<li><strong>Kustomize</strong> (intégré à kubectl) : une base de manifestes et des surcharges par environnement, sans gabarit.</li>
+<li><strong>Helm</strong> : gestionnaire de paquets ; un <strong>chart</strong> est un ensemble de manifestes paramétrés par un fichier <code>values.yaml</code>, installé comme une <strong>release</strong> versionnée qu'on peut mettre à jour ou annuler.</li>
+</ul>
+<h4>Diagnostiquer</h4>
+<p>Démarche en entonnoir : <code>kubectl get pods</code> (statut, redémarrages) → <code>kubectl describe pod</code> (événements : image introuvable, pas de nœud disponible, probe en échec) → <code>kubectl logs</code> et <code>logs --previous</code> → <code>kubectl exec</code> ou <code>kubectl debug</code>. Statuts à savoir lire : <code>Pending</code>, <code>ContainerCreating</code>, <code>ImagePullBackOff</code>, <code>CrashLoopBackOff</code>, <code>OOMKilled</code>, <code>Evicted</code>.</p>
+</section>
+
+<section class="chap" id="ch13">
+<p class="eyebrow">Chapitre 13</p>
+<h3>Sécurité des conteneurs et de Kubernetes</h3>
+<p class="lead">La sécurité d'un cluster se pense en couches : chaque niveau peut compenser une faille du niveau voisin. Le modèle des <strong>4C</strong> sert de grille : Cloud (ou infrastructure), Cluster, Container, Code.</p>
+<div class="tbl"><table>
+<thead><tr><th>Couche</th><th>Risques</th><th>Contrôles</th></tr></thead>
+<tbody>
+<tr><td>Infrastructure (Proxmox, VM)</td><td>accès à l'hyperviseur, nœuds non patchés</td><td>durcissement des VM, mises à jour, segmentation réseau, accès d'administration restreint</td></tr>
+<tr><td>Cluster</td><td>API server exposée, droits trop larges, etcd lisible</td><td>authentification, RBAC, chiffrement d'etcd, audit logs, benchmark CIS</td></tr>
+<tr><td>Conteneur</td><td>image vulnérable, exécution en root, évasion vers l'hôte</td><td>images minimales scannées, non-root, securityContext, Pod Security</td></tr>
+<tr><td>Code</td><td>dépendances vulnérables, secrets dans le code</td><td>analyse de dépendances, scan de secrets, revue</td></tr>
+</tbody></table></div>
+<h4>Sécuriser l'accès à l'API</h4>
+<p>Toute requête passe par trois étapes : <strong>authentification</strong> (qui es-tu ? certificat, jeton, OIDC), <strong>autorisation</strong> (as-tu le droit ? RBAC), <strong>admission</strong> (la requête respecte-t-elle les règles ? Pod Security Admission, politiques Kyverno ou OPA Gatekeeper).</p>
+<p><strong>RBAC</strong> : un <strong>Role</strong> (dans un namespace) ou <strong>ClusterRole</strong> (tout le cluster) liste des verbes autorisés sur des ressources ; un <strong>RoleBinding</strong> ou <strong>ClusterRoleBinding</strong> l'attribue à un utilisateur, un groupe ou un <strong>ServiceAccount</strong> (identité d'un pod). Principe du moindre privilège : aucun compte applicatif en <code>cluster-admin</code>, pas de montage automatique du jeton quand il est inutile. Test : <code>kubectl auth can-i --list --as=system:serviceaccount:shop:default</code>.</p>
+<h4>Durcir les pods</h4>
+<p><strong>Pod Security Standards</strong>, appliqués par Pod Security Admission via un label sur le namespace :</p>
+<ul>
+<li><code>privileged</code> : aucune restriction ;</li>
+<li><code>baseline</code> : bloque les escalades connues (pods privilégiés, accès réseau de l'hôte) ;</li>
+<li><code>restricted</code> : impose les bonnes pratiques (non-root, capacités retirées, profil seccomp).</li>
+</ul>
+<div class="codewrap"><pre><code>securityContext:
+  runAsNonRoot: true
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+  seccompProfile:
+    type: RuntimeDefault</code></pre></div>
+<h4>Secrets</h4>
+<p>Par défaut, les Secrets sont seulement encodés en base64 dans etcd. Mesures : activer le chiffrement au repos ; limiter <code>get</code>/<code>list</code> sur les Secrets par RBAC ; ne jamais les committer ; préférer un gestionnaire externe (HashiCorp Vault, Azure Key Vault) via External Secrets Operator, ou Sealed Secrets pour stocker des secrets chiffrés dans Git.</p>
+<h4>Réseau</h4>
+<p>NetworkPolicies en « refus par défaut » puis flux explicites (chapitre 9) ; API server non exposée sur Internet ; TLS sur l'Ingress.</p>
+<h4>Chaîne d'approvisionnement logicielle</h4>
+<p>Une image est du code tiers. Contrôles : registry privé, scan des vulnérabilités à la construction et en continu (Trivy, Grype), signature des images (Cosign) et vérification à l'admission, nomenclature logicielle (SBOM), mise à jour régulière des images de base.</p>
+<h4>Évaluer : les outils de l'audit</h4>
+<div class="tbl"><table>
+<thead><tr><th>Outil</th><th>Évalue</th></tr></thead>
+<tbody>
+<tr><td>Trivy</td><td>vulnérabilités (CVE) des images, erreurs de configuration des manifestes et du cluster, secrets</td></tr>
+<tr><td>kube-bench</td><td>conformité des nœuds et du control plane au CIS Kubernetes Benchmark</td></tr>
+<tr><td>Kubescape</td><td>posture du cluster selon les référentiels NSA/CISA, MITRE ATT&amp;CK, CIS</td></tr>
+<tr><td>gitleaks</td><td>secrets présents dans le dépôt Git et son historique</td></tr>
+<tr><td>Falco</td><td>détection d'activités suspectes à l'exécution (shell dans un conteneur, accès à des fichiers sensibles)</td></tr>
+</tbody></table></div>
+<p>Une CVE se lit avec son score <strong>CVSS</strong> (sévérité théorique), mais la priorité dépend du contexte : le paquet est-il réellement utilisé, exposé, exploitable ? C'est ce raisonnement qui est attendu dans l'audit.</p>
+</section>
+
+<section class="chap" id="ch14">
+<p class="eyebrow">Chapitre 14</p>
+<h3>Observabilité</h3>
+<p class="lead">L'observabilité est la capacité à comprendre l'état interne d'un système à partir de ce qu'il émet. La supervision dit <strong>que</strong> quelque chose ne va pas ; l'observabilité permet de comprendre <strong>pourquoi</strong>. Dans un cluster où les pods naissent et meurent en permanence, on ne peut plus se connecter « à la machine » pour regarder.</p>
+<h4>Les trois piliers</h4>
+<div class="tbl"><table>
+<thead><tr><th>Pilier</th><th>Ce que c'est</th><th>Répond à</th><th>Outils du cours</th></tr></thead>
+<tbody>
+<tr><td>Métriques</td><td>séries de valeurs numériques horodatées</td><td>combien, à quelle vitesse, depuis quand ?</td><td>Prometheus, Grafana</td></tr>
+<tr><td>Logs</td><td>événements textuels horodatés</td><td>que s'est-il passé exactement ?</td><td>Loki, Grafana Alloy</td></tr>
+<tr><td>Traces</td><td>parcours d'une requête à travers les services</td><td>où le temps est-il perdu ?</td><td>OpenTelemetry, Tempo ou Jaeger (hors TP)</td></tr>
+</tbody></table></div>
+<p><strong>OpenTelemetry</strong> devient le standard ouvert pour instrumenter et collecter ces trois signaux.</p>
+<h4>Métriques avec Prometheus</h4>
+<ul>
+<li><strong>Modèle pull</strong> : Prometheus interroge régulièrement (scrape) les endpoints <code>/metrics</code> exposés par les applications et les exporters.</li>
+<li><strong>Découverte</strong> : dans Kubernetes, il découvre automatiquement ses cibles ; avec l'opérateur, on les déclare par des objets <code>ServiceMonitor</code> ou <code>PodMonitor</code>.</li>
+<li><strong>Sources</strong> : node-exporter (nœuds), kube-state-metrics (état des objets Kubernetes), kubelet/cAdvisor (conteneurs), l'application elle-même.</li>
+<li><strong>Types</strong> : counter (ne fait qu'augmenter : requêtes), gauge (monte et descend : mémoire), histogram (distribution : latences).</li>
+<li><strong>PromQL</strong> : <code>rate(http_requests_total[5m])</code> pour un débit ; <code>histogram_quantile(0.95, ...)</code> pour un 95e centile.</li>
+<li><strong>Alerting</strong> : des règles évaluées par Prometheus, envoyées à <strong>Alertmanager</strong> qui regroupe, déduplique et notifie (mail, Teams, Slack).</li>
+</ul>
+<p>La pile <code>kube-prometheus-stack</code> (Helm) installe l'ensemble : Prometheus, Alertmanager, Grafana, exporters et dashboards prêts à l'emploi.</p>
+<h4>Logs</h4>
+<p>Dans un conteneur, l'application écrit sur la sortie standard ; le runtime stocke ces flux sur le nœud, lisibles par <code>kubectl logs</code>. Ils disparaissent avec le pod ou le nœud : il faut donc les <strong>centraliser</strong>. Un agent par nœud (DaemonSet : Grafana Alloy, Fluent Bit) collecte et envoie vers un stockage (Loki, Elasticsearch/OpenSearch). Loki n'indexe que les labels (namespace, pod, application), ce qui le rend économique ; on interroge en <strong>LogQL</strong>. Des logs structurés (JSON) facilitent grandement les recherches.</p>
+<h4>Que surveiller : méthodes</h4>
+<ul>
+<li><strong>Les quatre signaux clés</strong> (Google SRE) : latence, trafic, erreurs, saturation.</li>
+<li><strong>RED</strong> pour un service : Rate (débit), Errors (erreurs), Duration (durée).</li>
+<li><strong>USE</strong> pour une ressource : Utilization, Saturation, Errors.</li>
+<li>Côté Kubernetes : nœuds <code>NotReady</code>, pods en <code>CrashLoopBackOff</code>, redémarrages, réplicas indisponibles, PVC presque pleins, certificats proches de l'expiration.</li>
+</ul>
+<h4>SLI, SLO, alertes</h4>
+<ul>
+<li><strong>SLI</strong> : un indicateur mesuré (part des requêtes servies en moins de 300 ms).</li>
+<li><strong>SLO</strong> : l'objectif fixé sur cet indicateur (99 % sur 30 jours). L'écart toléré forme le <strong>budget d'erreur</strong>.</li>
+<li><strong>Bonne alerte</strong> : elle porte sur un symptôme visible par l'utilisateur, appelle une action, et ne sonne pas pour rien. Trop d'alertes fait ignorer les vraies.</li>
+</ul>
+<div class="note"><p><strong>Lien avec l'audit</strong> : avec les outils en place, peut-on <strong>détecter</strong> puis <strong>diagnostiquer</strong> chacun des 6 incidents du cours ? Par exemple, l'incident 05 se détecte par la latence p95 et le CPU dans Grafana, se diagnostique par l'HPA au maximum et la saturation des nœuds, et se corrige par l'ajustement des ressources.</p></div>
+</section>
+
+<section class="chap" id="glossaire">
+<p class="eyebrow">Référence</p>
+<h3>Glossaire</h3>
+<div class="tbl"><table>
+<thead><tr><th>Terme</th><th>Définition courte</th></tr></thead>
+<tbody>
+<tr><td>Admission</td><td>étape où l'API server applique des règles à une requête autorisée avant de l'enregistrer</td></tr>
+<tr><td>cgroups</td><td>mécanisme du noyau qui limite et mesure les ressources d'un groupe de processus</td></tr>
+<tr><td>CNI</td><td>interface standard des plugins réseau de Kubernetes</td></tr>
+<tr><td>containerd</td><td>runtime de conteneurs de haut niveau, utilisé par Docker et Kubernetes</td></tr>
+<tr><td>Control plane</td><td>ensemble des composants qui gèrent l'état du cluster</td></tr>
+<tr><td>CRI</td><td>interface entre le kubelet et le runtime de conteneurs</td></tr>
+<tr><td>CSI</td><td>interface standard des pilotes de stockage</td></tr>
+<tr><td>Deployment</td><td>contrôleur d'applications sans état, avec mises à jour progressives</td></tr>
+<tr><td>Digest</td><td>empreinte SHA-256 qui désigne une image de façon immuable</td></tr>
+<tr><td>etcd</td><td>base clé-valeur distribuée qui stocke l'état du cluster</td></tr>
+<tr><td>HPA</td><td>autoscaler qui ajuste le nombre de réplicas selon une métrique</td></tr>
+<tr><td>Image</td><td>modèle immuable en couches à partir duquel on crée des conteneurs</td></tr>
+<tr><td>Ingress</td><td>règles de routage HTTP/HTTPS vers des Services, appliquées par un contrôleur</td></tr>
+<tr><td>kubelet</td><td>agent de chaque nœud qui fait tourner les pods</td></tr>
+<tr><td>Label / sélecteur</td><td>étiquette clé-valeur / filtre qui relie les objets entre eux</td></tr>
+<tr><td>Namespace (Linux)</td><td>isolation de la vue d'une ressource système pour un processus</td></tr>
+<tr><td>Namespace (Kubernetes)</td><td>cloisonnement logique des objets d'un cluster</td></tr>
+<tr><td>NetworkPolicy</td><td>règle de filtrage des flux entre pods</td></tr>
+<tr><td>OCI</td><td>standards ouverts des formats d'image, du runtime et de la distribution</td></tr>
+<tr><td>Pod</td><td>plus petite unité déployable : un ou plusieurs conteneurs partageant réseau et volumes</td></tr>
+<tr><td>Probe</td><td>vérification de démarrage, de vie ou de disponibilité d'un conteneur</td></tr>
+<tr><td>PV / PVC</td><td>volume réel / demande de volume</td></tr>
+<tr><td>RBAC</td><td>contrôle d'accès par rôles</td></tr>
+<tr><td>Réconciliation</td><td>boucle qui fait converger l'état observé vers l'état désiré</td></tr>
+<tr><td>Registry</td><td>serveur de stockage et de distribution d'images</td></tr>
+<tr><td>runc</td><td>runtime de bas niveau qui crée concrètement le conteneur</td></tr>
+<tr><td>Service</td><td>IP et nom stables devant un ensemble de pods</td></tr>
+<tr><td>ServiceAccount</td><td>identité d'un pod auprès de l'API</td></tr>
+<tr><td>StatefulSet</td><td>contrôleur de pods à identité et stockage stables</td></tr>
+<tr><td>StorageClass</td><td>type de stockage capable de créer des volumes à la demande</td></tr>
+<tr><td>Taint / toleration</td><td>marque qui repousse les pods d'un nœud / exception qui l'autorise</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- ============ PARTIE 3 ============ -->
+<div class="part"><div class="part-head"><span class="num">Partie 3</span><h2>Travaux dirigés, TP final et audit</h2></div></div>
+
+<section class="chap" id="parcours">
+<p class="eyebrow">Organisation</p>
+<h3>Le parcours en bref</h3>
+<p class="lead">13 TD de 3 h, un TP final de 6 h et un audit de 3 h, soit environ 48 h. Chaque TD livre une release du déploiement d'<strong>EndoStory Hub</strong> et ajoute une seule notion, déclenchée par un besoin concret ou un incident.</p>
+<p><strong>Hypothèses de départ</strong> : étudiants à l'aise avec un terminal mais sans expérience des conteneurs ; groupes de 3 ; un hôte Proxmox avec une VM Ubuntu Server 24.04 par étudiant (2 vCPU, 6 Go RAM, 40 Go) et 3 VM par groupe à partir du TD6 (control plane 4 Go, workers 6 Go). Le dimensionnement est relevé par rapport à un parcours avec une petite API : le backend Supabase embarque une dizaine de services.</p>
+
+<h4>L'application fil rouge : EndoStory Hub</h4>
+<p>EndoStory Hub est la plateforme de pilotage des projets de l'incubateur EndoStory. Les <strong>facilitateurs</strong> suivent tous les projets ; chaque <strong>chef de projet</strong> gère uniquement le sien. Le dépôt (<code>endostory-hub</code>) est fourni aux étudiants et contient déjà un <code>Dockerfile</code>, un <code>nginx.conf</code> et un <code>.dockerignore</code> : le parcours part de l'existant, il ne repart pas d'une page blanche.</p>
+<div class="tbl"><table>
+<thead><tr><th>Composant</th><th>Techno</th><th>Ce qu'il apprend aux étudiants</th></tr></thead>
+<tbody>
+<tr><td>Frontend</td><td>React 18, TypeScript, Vite ; build statique servi par Nginx</td><td>image multi-stage, non-root, configuration injectée au build ou à l'exécution</td></tr>
+<tr><td>Base de données</td><td>PostgreSQL avec RLS (11 tables, 5 migrations)</td><td>volumes, StatefulSet, ordre de démarrage, migrations en Job</td></tr>
+<tr><td>API et authentification</td><td>Supabase : gateway Kong, Auth, REST (PostgREST), Realtime, Storage</td><td>réseau, DNS interne, Ingress, WebSocket, scaling de la couche sans état</td></tr>
+<tr><td>Logique serveur</td><td>2 Edge Functions Deno : <code>admin-users</code>, <code>ai-assistant</code> (API Claude)</td><td>secrets réellement sensibles, dépendance externe optionnelle</td></tr>
+<tr><td>Tâche planifiée</td><td><code>pg_cron</code> : alertes d'échéance toutes les heures (si l'extension est disponible)</td><td>observer un traitement de fond, CronJob par comparaison</td></tr>
+<tr><td>Tests fournis</td><td><code>npm test</code> (Vitest), <code>npm run db:test</code> (42 tests pgTAP de sécurité), <code>npm run e2e</code></td><td>portes de qualité avant livraison, test de fumée après déploiement</td></tr>
+</tbody></table></div>
+<p><strong>Rôle des deux sources de vérité</strong> : l'application stocke ses données utilisateur dans PostgreSQL, mais les 6 projets initiaux (EndoPulse, EndoCom, MédiaJeune, Certibloom, EndoLeague, INCA) sont recréés par les migrations. Après une perte de données, le système semble donc « presque sain » : il faut distinguer données de référence et données saisies. C'est le ressort de l'incident 03.</p>
+
+<h4>Ce qui change par rapport à une application « API + worker + Redis »</h4>
+<div class="tbl"><table>
+<thead><tr><th>Notion du cours</th><th>Dans EndoStory Hub</th></tr></thead>
+<tbody>
+<tr><td>Frontend Nginx</td><td>identique, mais la SPA tourne dans le <strong>navigateur</strong> : elle appelle l'API depuis le poste de l'utilisateur, pas depuis le conteneur. Un nom DNS interne (<code>kong</code>) ne lui sert à rien : l'API doit être exposée (port publié ou Ingress).</td></tr>
+<tr><td>API avec <code>/health</code> et <code>/ready</code></td><td>plusieurs points de santé : <code>/healthz</code> à ajouter au frontend (TD2), <code>/auth/v1/health</code> pour Auth, les sondes fournies par le chart ou le Compose pour le reste</td></tr>
+<tr><td>API avec <code>/metrics</code></td><td>pas de métriques applicatives natives : on observe l'Ingress (Traefik), un exporter Nginx en sidecar et un exporter PostgreSQL</td></tr>
+<tr><td>Worker + Redis</td><td>pas de file : le traitement de fond est <code>pg_cron</code> dans la base ; Realtime pousse les notifications. Le worker devient un CronJob dans la comparaison Kubernetes.</td></tr>
+<tr><td>Configuration</td><td><code>VITE_SUPABASE_URL</code> et <code>VITE_SUPABASE_ANON_KEY</code> sont figées <strong>dans le bundle</strong> au moment du build</td></tr>
+<tr><td>Secret</td><td>la clé <code>anon</code> est publique par conception (la RLS protège les données) ; la clé <code>service_role</code>, le secret JWT, <code>ANTHROPIC_API_KEY</code> et les mots de passe de base sont, eux, de vrais secrets</td></tr>
+</tbody></table></div>
+
+<p><strong>Deux fils en parallèle dans chaque TD</strong> :</p>
+<ul>
+<li><strong>Fil infra</strong> : les étudiants manipulent Docker, Compose puis Kubernetes à la main sur EndoStory Hub.</li>
+<li><strong>Fil produit</strong> : ils enrichissent la CLI <code>orchestlab</code> (Python) qui lit une AppSpec et la traduit via un adapter. Ce fil prouve qu'ils ont compris ce qui est commun et ce qui diffère.</li>
+</ul>
+<div class="tbl"><table>
+<thead><tr><th>TD</th><th>Thème</th><th>Release</th><th>Notions clés</th><th>Incident</th></tr></thead>
+<tbody>
+<tr><td>TD0</td><td>Lab Proxmox, bases Linux, dépôt Git</td><td>—</td><td>VM, SSH, réseau, processus, dépôt</td><td>—</td></tr>
+<tr><td>TD1</td><td>Premiers conteneurs</td><td>V0.1</td><td>image vs conteneur, cycle de vie, SPA derrière Nginx</td><td>—</td></tr>
+<tr><td>TD2</td><td>Auditer et améliorer le Dockerfile</td><td>V0.2</td><td>couches, cache, contexte, non-root, config au build</td><td>—</td></tr>
+<tr><td>TD3</td><td>Réseaux, volumes, registry</td><td>V0.3</td><td>bridge, DNS interne, volumes, push</td><td>03 Data loss</td></tr>
+<tr><td>TD4</td><td>Docker Compose</td><td>V1.0</td><td>multi-services, dépendances, migrations</td><td>01 API down</td></tr>
+<tr><td>TD5</td><td>Config, secrets, healthchecks</td><td>V1.0</td><td>.env, rotation, anon vs service_role, healthcheck</td><td>04 Secret leak</td></tr>
+<tr><td>TD6</td><td>Cluster k3s sur Proxmox</td><td>V1.1</td><td>control plane, nœuds, kubectl, namespaces</td><td>—</td></tr>
+<tr><td>TD7</td><td>Pods, Deployments, Services</td><td>V1.2</td><td>état désiré, labels, ReplicaSet, Service</td><td>02 Node down</td></tr>
+<tr><td>TD8</td><td>Stockage, configuration, backend, Ingress</td><td>V1.3</td><td>PVC, StatefulSet, ConfigMap, Secret, Job, Ingress</td><td>03 Data loss (K8s)</td></tr>
+<tr><td>TD9</td><td>Ressources, probes, scaling</td><td>V2.0</td><td>requests/limits, probes, HPA</td><td>05 Traffic x5</td></tr>
+<tr><td>TD10</td><td>Rollout, rollback, packaging</td><td>V2.0</td><td>stratégies, historique, Helm, migrations</td><td>06 Bad release</td></tr>
+<tr><td>TD11</td><td>Observabilité</td><td>V2.0</td><td>métriques, logs, dashboards, alertes</td><td>—</td></tr>
+<tr><td>TD12</td><td>Sécurité et vulnérabilités</td><td>V2.0</td><td>scan d'images, CIS, RBAC, NetworkPolicy, RLS</td><td>—</td></tr>
+<tr><td>TP</td><td>Déploiement final sur Proxmox</td><td>V2.x</td><td>intégration complète</td><td>surprise</td></tr>
+<tr><td>Audit</td><td>Vulnérabilités et observabilité</td><td>—</td><td>rapport + soutenance</td><td>—</td></tr>
+</tbody></table></div>
+<p><strong>Format commun de chaque TD</strong> : objectifs, notions introduites, déroulé guidé, défi en autonomie, critères de validation, livrable produit. Le défi et la validation servent de contrôle continu.</p>
+<div class="note"><p><strong>Deux hébergements pour le backend, à ne pas confondre</strong>. La CLI Supabase (<code>npm run db:start</code>) lance une stack locale de développement : on s'en sert au TD3 pour apprendre, mais ce n'est pas une installation de production. À partir du TD4, le backend suit la voie d'auto-hébergement documentée par Supabase (Docker Compose), puis, sur Kubernetes, le chart Helm communautaire <code>supabase-community/supabase-kubernetes</code> (maintenu par la communauté, pas par Supabase). Si l'hôte Proxmox ne peut pas porter le backend, repli possible : backend sur Supabase cloud (voir le README du dépôt) et seul le frontend dans le cluster. Les TD6 à TD12 restent faisables, avec un TD8 allégé.</p></div>
+<div class="note"><p><strong>À valider par le formateur avant la première séance</strong> : la RAM réellement consommée par le backend allégé sur un worker de 6 Go ; les valeurs du chart Helm communautaire (noms de composants et de sondes) pour la version retenue ; les services Supabase à désactiver (Studio, analytics, imgproxy, vector…) ; l'activation des métriques Prometheus de Traefik dans k3s. Ces points dépendent des versions et n'ont pas été éprouvés sur votre hôte.</p></div>
+</section>
+
+<section class="chap" id="td0">
+<p class="eyebrow">Préparation</p>
+<h3>Préparer le lab et réviser les bases</h3>
+<article class="td">
+<header><span class="rel">TD0</span><h4>Lab Proxmox, bases Linux et dépôt Git</h4></header>
+<dl class="fiche">
+<dt>Objectif</dt><dd><p>Chaque étudiant dispose d'une VM joignable en SSH par clé et sait expliquer ce qu'est un processus, un port et une interface réseau. Le groupe dispose d'un dépôt Git propre contenant EndoStory Hub. Sans cela, l'isolation des conteneurs reste abstraite.</p></dd>
+<dt>Notions</dt><dd><p>VM vs conteneur (noyau partagé), processus et PID, ports en écoute, interfaces, DNS, permissions, premier réflexe de dépôt (<code>.gitignore</code>).</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Cloner un template Proxmox (cloud-init Ubuntu 24.04), fixer IP, passerelle et clé SSH publique depuis l'interface Proxmox.</li>
+<li>Se connecter par clé, désactiver l'authentification par mot de passe dans <code>/etc/ssh/sshd_config</code>.</li>
+<li>Explorer le système : <code>ps aux</code>, <code>ss -tlnp</code>, <code>ip a</code>, <code>ip route</code>, <code>cat /etc/resolv.conf</code>.</li>
+<li>Lancer un serveur web Python (<code>python3 -m http.server 8000</code>), le retrouver avec <code>ss</code>, le joindre depuis une autre VM, puis le tuer par son PID.</li>
+<li>Installer Git et Node 22 (utile à partir du TD3 pour la CLI Supabase et les tests du dépôt). Récupérer le projet EndoStory Hub fourni par le formateur.</li>
+<li>Le dossier fourni n'est pas encore un dépôt : <code>git init</code>, puis vérifier avant le premier commit que <code>.gitignore</code> exclut bien <code>node_modules</code>, <code>dist</code>, <code>.env</code>, <code>.env.local</code> et <code>supabase/functions/.env</code> (<code>git status</code>, <code>git check-ignore -v</code>).</li>
+<li>Prendre un snapshot Proxmox nommé <code>td0-clean</code> : il servira de point de retour.</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Expliquer en 5 lignes pourquoi deux serveurs ne peuvent pas écouter sur le même port d'une même machine. On y reviendra au TD3 avec le mapping de ports.</p></dd>
+<dt>Validation</dt><dd><p>Connexion SSH par clé seule ; snapshot présent ; premier commit qui ne contient ni <code>node_modules</code>, ni <code>dist</code>, ni fichier <code>.env*</code> ; réponse au défi.</p></dd>
+<dt>Livrable</dt><dd><p>Dépôt Git du groupe avec l'arborescence <code>endostory-hub/</code> (application, fournie), <code>orchestlab/</code> (CLI), <code>deploy/</code> (Compose, manifestes, chart) et <code>docs/</code> (journal de décisions).</p></dd>
+</dl>
+</article>
+</section>
+
+<section class="chap" id="conteneuriser">
+<p class="eyebrow">Release V0.x</p>
+<h3>Conteneuriser — TD1 à TD3</h3>
+<p>À la fin de ce bloc, le frontend d'EndoStory Hub tourne dans une image construite, auditée et durcie par les étudiants, publiée dans un registry privé, et ils ont vu ce que devient une base de données sans volume.</p>
+
+<article class="td" id="td1">
+<header><span class="rel">V0.1</span><h4>TD1 — Premiers conteneurs</h4></header>
+<dl class="fiche">
+<dt>Objectifs</dt><dd><p>Distinguer image et conteneur ; maîtriser le cycle de vie ; voir que le conteneur est un processus isolé du même noyau ; comprendre qu'une application monopage a besoin d'un serveur configuré pour elle.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Installer Docker Engine depuis le dépôt officiel, ajouter l'utilisateur au groupe <code>docker</code> (et noter le risque : ce groupe équivaut à root).</li>
+<li><code>docker run hello-world</code>, puis lire le message pour comprendre pull → create → start.</li>
+<li><code>docker run -d --name web -p 8080:80 nginx</code> ; tester avec <code>curl localhost:8080</code>.</li>
+<li>Observer : <code>docker ps</code>, <code>docker logs -f web</code>, <code>docker exec -it web sh</code>, <code>docker inspect web</code>.</li>
+<li>Depuis l'hôte, <code>ps aux | grep nginx</code> : le processus du conteneur est visible. Comparer <code>hostname</code> et <code>ip a</code> dans et hors du conteneur (namespaces).</li>
+<li>Servir le build de l'application avec l'image Nginx standard : <code>docker run -d -p 8081:80 -v "$PWD/endostory-hub/dist:/usr/share/nginx/html:ro" nginx:1.27-alpine</code>. Ouvrir la page d'accueil, puis une route interne en accès direct (par exemple <code>curl -I localhost:8081/projects</code>) : l'image standard répond 404, car elle cherche un fichier là où la SPA attend <code>index.html</code>. Refaire avec le <code>nginx.conf</code> du dépôt monté dans <code>/etc/nginx/conf.d/default.conf</code> et expliquer la ligne <code>try_files</code>.</li>
+<li>Modifier un fichier dans le conteneur, le supprimer puis le recréer : la modification a disparu.</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Lancer deux Nginx sur la même machine, accessibles sur 8082 et 8083, et expliquer le rôle de <code>-p</code>.</p></dd>
+<dt>Validation</dt><dd><p>Savoir répondre à « que reste-t-il après <code>docker rm</code> ? », « pourquoi <code>latest</code> est dangereux ? » et « pourquoi la route <code>/projects</code> répond 404 avec l'image standard ? ». Selon les variables présentes lors du build, l'application affiche son écran de connexion ou sa page de configuration manquante : l'étudiant sait dire pourquoi.</p></dd>
+<dt>Livrable</dt><dd><p>Premier format AppSpec en YAML et une commande <code>orchestlab validate appspec.yaml</code> qui vérifie le schéma. Amorce possible, à adapter par le groupe :</p>
+<div class="codewrap"><pre><code>name: endostory-hub
+services:
+  frontend:
+    image: endostory/hub:0.1.0
+    port: 80
+  backend:
+    external: true          # Supabase, décrit à part
+    url: http://localhost:54321</code></pre></div></dd>
+</dl>
+</article>
+
+<article class="td" id="td2">
+<header><span class="rel">V0.2</span><h4>TD2 — Auditer et améliorer le Dockerfile</h4></header>
+<dl class="fiche">
+<dt>Objectifs</dt><dd><p>Lire un Dockerfile existant avec un œil critique ; comprendre couches, cache et contexte de build ; produire une image non-root avec un point de santé ; mesurer ce que la configuration figée au build implique.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Lire le <code>Dockerfile</code> du dépôt (multi-stage : <code>node:22-alpine</code> pour construire, <code>nginx:1.27-alpine</code> pour servir). Construire : <code>docker build --build-arg VITE_SUPABASE_URL=http://localhost:54321 --build-arg VITE_SUPABASE_ANON_KEY=&lt;clé anon locale&gt; -t endostory/hub:0.2.0 .</code>, puis mesurer la taille avec <code>docker images</code>.</li>
+<li><strong>Cache</strong> : modifier un fichier de <code>src/</code> et reconstruire (<code>npm ci</code> est réutilisé), puis modifier <code>package.json</code> (<code>npm ci</code> se rejoue). Expliquer pourquoi le <code>COPY package*.json</code> précède <code>COPY . .</code>.</li>
+<li><strong>Contexte</strong> : renommer temporairement <code>.dockerignore</code> et relancer le build en lisant la taille du contexte envoyé au démon ; constater le coût de <code>node_modules</code>. Restaurer le fichier.</li>
+<li><strong>Où est passée la configuration ?</strong> Chercher l'URL passée en argument dans les fichiers servis : <code>docker run --rm --entrypoint sh endostory/hub:0.2.0 -c 'grep -rl 54321 /usr/share/nginx/html'</code>. Les valeurs <code>VITE_*</code> sont dans le code JavaScript livré au navigateur. Conclure : correct pour l'URL et la clé <code>anon</code>, inacceptable pour tout autre secret.</li>
+<li><strong>Utilisateur</strong> : <code>docker run --rm endostory/hub:0.2.0 id</code> montre le processus principal en root. Basculer sur <code>nginxinc/nginx-unprivileged</code> (écoute sur le port 8080, utilisateur non nul), adapter <code>listen</code> et <code>EXPOSE</code>, vérifier à nouveau avec <code>id</code>.</li>
+<li><strong>Santé</strong> : ajouter dans <code>nginx.conf</code> un <code>location = /healthz</code> qui répond 200 sans journal d'accès, puis une instruction <code>HEALTHCHECK</code>.</li>
+<li><strong>Piège Nginx</strong> : comparer <code>curl -I</code> sur <code>/</code> et sur un fichier de <code>/assets/</code>. Les en-têtes de sécurité du serveur (<code>X-Frame-Options</code>, <code>Referrer-Policy</code>…) disparaissent dans le bloc <code>/assets/</code>, car un <code>add_header</code> présent dans un bloc empêche l'héritage de ceux du niveau supérieur. Corriger en les répétant (ou via un fichier inclus).</li>
+<li>Fixer la version d'image de base et noter son digest ; taguer <code>endostory/hub:0.2.1</code> ; inspecter <code>docker history</code>.</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Réduire le temps d'un rebuild après modification d'un seul composant React, et rapporter la taille de l'image finale par rapport à l'image Nginx de base : l'écart doit correspondre au poids du build de l'application, rien de plus.</p></dd>
+<dt>Validation</dt><dd><p>Image non-root, taguée, avec <code>/healthz</code> ; <code>docker run --rm --entrypoint ls</code> ne montre ni <code>.git</code>, ni code source, ni fichier <code>.env</code> ; en-têtes de sécurité présents sur <code>/</code> et sur <code>/assets/</code>.</p></dd>
+<dt>Livrable</dt><dd><p>Champ <code>build</code> optionnel dans l'AppSpec (contexte, arguments publics) et commande <code>orchestlab build</code> qui appelle le build Docker. <code>orchestlab validate</code> refuse un argument de build dont le nom contient <code>SERVICE_ROLE</code> ou <code>SECRET</code>.</p></dd>
+</dl>
+</article>
+
+<article class="td" id="td3">
+<header><span class="rel">V0.3</span><h4>TD3 — Réseaux, volumes et registry</h4><span class="inc">Incident 03</span></header>
+<dl class="fiche">
+<dt>Objectifs</dt><dd><p>Comprendre où vivent les données d'EndoStory Hub ; relier le frontend à son backend en voyant d'où part vraiment la requête ; publier l'image.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Démarrer le backend de développement : <code>npm run db:start</code> (Docker requis). Observer ce qui apparaît : <code>docker ps</code>, <code>docker network ls</code>, <code>docker volume ls</code>. Repérer le réseau et le volume de la base propres au projet.</li>
+<li>Lister les projets créés par les migrations (<code>psql</code> dans le conteneur de la base), se connecter à l'application avec le compte de développement du README, créer une tâche et un événement.</li>
+<li><strong>Incident 03 Data loss</strong> : arrêter la stack avec <code>npx supabase@2 stop --no-backup</code>, la redémarrer, se reconnecter. Faire diagnostiquer avant d'expliquer : les 6 projets et le compte de développement sont revenus (migrations et seed), la tâche et l'événement ont disparu. Contraster avec un arrêt normal (<code>stop</code> sans l'option), où le volume est conservé.</li>
+<li>Attacher un conteneur du frontend au réseau du backend et résoudre le nom du gateway depuis ce conteneur. Montrer que le réseau <code>bridge</code> par défaut ne fait pas de DNS. Puis poser la question : <strong>le navigateur de l'utilisateur peut-il résoudre ce nom ?</strong> Non : l'URL de l'API doit être joignable depuis le poste de l'utilisateur (IP de la VM et port publié), c'est elle qu'on passe en <code>VITE_SUPABASE_URL</code>.</li>
+<li>Reconstruire l'image avec l'URL joignable depuis le poste, la lancer sur le port 8080 et se connecter. Noter que les redirections d'invitation et de mot de passe oublié exigent que l'origine de la VM figure dans les URL autorisées de la configuration d'authentification.</li>
+<li>Lancer un registry local (<code>registry:2</code>) sur une VM du groupe, taguer et pousser <code>endostory/hub:0.3.0</code>, le tirer depuis une autre VM (configurer <code>insecure-registries</code> en le signalant comme dette de sécurité à corriger).</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Rendre l'application utilisable depuis le poste du groupe avec un seul <code>docker run</code> pour le frontend, sans toucher au code, et expliquer pourquoi l'image construite avec <code>localhost</code> ne fonctionne pas pour un autre utilisateur.</p></dd>
+<dt>Validation</dt><dd><p>Données saisies conservées après suppression du conteneur du frontend et arrêt/redémarrage normal du backend ; image tirée depuis le registry ; explication correcte du trajet réseau d'une requête (navigateur → API, et non conteneur → API).</p></dd>
+<dt>Livrable</dt><dd><p>L'AppSpec gagne <code>volume</code>, la notion de backend <code>external</code> et une URL publique distincte du nom interne ; premier <strong>adapter Docker</strong> qui traduit l'AppSpec en commandes <code>docker</code> (dry-run affiché).</p></dd>
+</dl>
+</article>
+</section>
+
+<section class="chap" id="composer">
+<p class="eyebrow">Release V1.0</p>
+<h3>Composer — TD4 et TD5</h3>
+<p>À la fin de ce bloc, <code>docker compose up</code> démarre EndoStory Hub complet (frontend et backend allégé), se répare seul quand un service tombe et ne contient plus aucun secret dans Git.</p>
+
+<article class="td" id="td4">
+<header><span class="rel">V1.0</span><h4>TD4 — Docker Compose</h4><span class="inc">Incident 01</span></header>
+<dl class="fiche">
+<dt>Objectifs</dt><dd><p>Décrire l'application de façon déclarative ; passer de la stack de développement à un backend auto-hébergé ; comprendre qu'un ordre de démarrage doit reposer sur la santé des services.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Récupérer la configuration d'auto-hébergement Supabase par Docker Compose (dépôt <code>supabase/supabase</code>, dossier <code>docker</code>), la copier dans <code>deploy/</code>. Générer de vrais secrets (secret JWT, clés <code>anon</code> et <code>service_role</code>, mot de passe de la base) : les valeurs d'exemple fournies ne doivent jamais servir. Les placer dans un <code>.env</code> hors Git.</li>
+<li>Alléger : désactiver les services non nécessaires à l'application (Studio, analytics, vector, imgproxy…). Mesurer avec <code>docker stats</code> et relever le coût de chaque service retiré.</li>
+<li>Écrire <code>deploy/compose.yaml</code> qui ajoute le service <code>frontend</code> (image du registry du TD3) et un réseau, en réutilisant le Compose officiel (<code>include</code> ou fichiers multiples).</li>
+<li>Appliquer les 5 migrations de <code>supabase/migrations/</code> dans l'ordre des noms de fichier, d'abord <strong>sans attendre</strong> que Auth et Storage soient prêts : la première échoue, car elle référence des objets du schéma d'authentification que le service n'a pas encore créés. Constater que <code>depends_on</code> seul ne garantit pas la disponibilité, puis attendre l'état <code>healthy</code> avant de migrer.</li>
+<li>Créer le premier facilitateur selon la procédure du README (invitation du compte puis <code>supabase/bootstrap_facilitator.sql</code>). Ne <strong>pas</strong> appliquer <code>seed.sql</code>, réservé au développement local : il crée un compte avec un mot de passe connu.</li>
+<li>Paramétrer avec des variables (<code>${FRONT_TAG}</code>) et un fichier <code>.env</code>.</li>
+<li><strong>Incident 01 API down</strong> : le formateur tue le conteneur REST (<code>docker kill</code>). Les étudiants observent un symptôme partiel : la page de connexion s'affiche, les listes de projets échouent. Ils constatent que le conteneur ne revient pas, puis ajoutent <code>restart: unless-stopped</code>.</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Expliquer pourquoi on ne peut pas lancer 3 conteneurs du frontend avec un port fixe <code>8080:8080</code>, et proposer une solution (reverse proxy devant). Dire quel composant joue déjà ce rôle côté backend.</p></dd>
+<dt>Validation</dt><dd><p><code>docker compose down &amp;&amp; docker compose up -d</code> redonne un système fonctionnel avec les mêmes données (projets, tâches saisies, facilitateur).</p></dd>
+<dt>Livrable</dt><dd><p>L'adapter Docker génère un <code>compose.yaml</code> pour le frontend à partir de l'AppSpec et le relie au backend déclaré <code>external</code> (<code>orchestlab render --target docker</code>) ; <code>orchestlab deploy</code> et <code>status</code> appellent Compose.</p></dd>
+</dl>
+</article>
+
+<article class="td" id="td5">
+<header><span class="rel">V1.0</span><h4>TD5 — Configuration, secrets, healthchecks</h4><span class="inc">Incident 04</span></header>
+<dl class="fiche">
+<dt>Objectifs</dt><dd><p>Séparer configuration et code ; savoir trier ce qui est public et ce qui est secret ; mesurer le coût d'une rotation ; rendre la santé d'un service observable par la plateforme.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li><strong>Incident 04 Secret leak</strong> : le formateur commit une fausse clé <code>service_role</code> (valeur factice générée pour l'occasion, jamais une vraie) dans un fichier de configuration. Faire retrouver la valeur dans l'historique avec <code>git log -p</code>, puis expliquer pourquoi supprimer le fichier ne suffit pas.</li>
+<li><strong>Trier</strong> : classer chaque variable du projet (<code>VITE_SUPABASE_URL</code>, clé <code>anon</code>, clé <code>service_role</code>, secret JWT, <code>ANTHROPIC_API_KEY</code>, mot de passe de la base) en public ou secret, et dire dans quel composant chacune est lue. Rappel du dépôt : la clé <code>service_role</code> ne va jamais dans le frontend.</li>
+<li><strong>Coût de la rotation</strong> : changer le secret JWT invalide toutes les clés dérivées. Lister ce qu'il faut refaire (clés, redémarrage des services, <strong>reconstruction du frontend</strong> puisque la clé <code>anon</code> est dans le bundle). Conclure sur l'intérêt de lire la configuration à l'exécution (TD8).</li>
+<li>Sortir les secrets du Compose vers des fichiers non versionnés ; vérifier avec <code>git check-ignore -v</code> que <code>.env</code> et <code>supabase/functions/.env</code> sont ignorés.</li>
+<li>Installer gitleaks en hook pre-commit et vérifier qu'il bloque un commit piégé. Un scanner peut aussi signaler la clé <code>anon</code> d'exemple de la stack locale : la traiter comme un faux positif <strong>documenté</strong> (liste d'exceptions avec justification), pas comme un oubli.</li>
+<li>Lire les healthchecks du Compose officiel et ajouter celui du frontend (<code>/healthz</code>). Distinguer « le processus vit » et « le service peut répondre » : l'assistant IA sans clé affiche « non configuré », c'est un état dégradé qui ne doit pas rendre l'application « non prête ».</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Changer le mot de passe de la base sans toucher au code. Constater que modifier la variable ne suffit pas sur une base déjà initialisée (le mot de passe est posé à la création, plusieurs rôles sont concernés) et décrire la procédure complète.</p></dd>
+<dt>Validation</dt><dd><p>Aucun secret dans le dépôt (gitleaks propre, exceptions justifiées) ; <code>docker compose ps</code> affiche <code>healthy</code> partout ; la liste des variables classées public/secret est dans <code>docs/</code>.</p></dd>
+<dt>Livrable</dt><dd><p>L'AppSpec gagne <code>env</code>, <code>secrets</code> (références, jamais de valeurs) et <code>health</code> ; elle distingue les arguments de build publics des secrets d'exécution. Les étudiants notent dans <code>docs/</code> ce qui dans l'AppSpec est spécifique à Docker : c'est la question centrale du cours.</p></dd>
+</dl>
+</article>
+</section>
+
+<section class="chap" id="orchestrer">
+<p class="eyebrow">Release V1.x</p>
+<h3>Orchestrer — TD6 à TD8</h3>
+<p>À la fin de ce bloc, EndoStory Hub tourne sur un cluster k3s de 3 VM Proxmox (frontend et backend dans deux namespaces), survit à la perte d'un nœud et est exposé par des noms de domaine via Ingress.</p>
+<p>Pourquoi k3s : c'est une distribution Kubernetes certifiée qui s'installe en une commande et embarque un Ingress (Traefik), un provisionneur de volumes locaux et metrics-server. Le temps gagné va aux concepts. Pour une promo avancée, kubeadm peut remplacer k3s au TD6.</p>
+
+<article class="td" id="td6">
+<header><span class="rel">V1.1</span><h4>TD6 — Monter un cluster k3s sur Proxmox</h4></header>
+<dl class="fiche">
+<dt>Objectifs</dt><dd><p>Comprendre l'architecture control plane / nœuds ; installer un cluster ; prendre en main <code>kubectl</code>.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Cloner 3 VM depuis le snapshot <code>td0-clean</code> : <code>k3s-cp</code> (2 vCPU, 4 Go), <code>k3s-w1</code> et <code>k3s-w2</code> (2 vCPU, 6 Go). IP fixes, noms résolus via <code>/etc/hosts</code>.</li>
+<li>Sur le control plane : <code>curl -sfL https://get.k3s.io | sh -</code>, puis récupérer le jeton dans <code>/var/lib/rancher/k3s/server/node-token</code>.</li>
+<li>Sur chaque worker : installer l'agent avec les variables <code>K3S_URL=https://k3s-cp:6443</code> et <code>K3S_TOKEN</code>.</li>
+<li>Copier <code>/etc/rancher/k3s/k3s.yaml</code> sur le poste de travail, adapter l'adresse du serveur, <code>kubectl get nodes -o wide</code>.</li>
+<li>Visiter les composants : <code>kubectl get pods -A</code>, rôle de l'API server, etcd/SQLite, scheduler, controller-manager, kubelet. Dessiner le schéma au tableau à partir de ce que les étudiants observent.</li>
+<li>Créer les namespaces <code>endostory</code> (frontend) et <code>supabase</code> (backend), configurer le contexte par défaut. Déclarer le registry du TD3 dans <code>/etc/rancher/k3s/registries.yaml</code> sur chaque nœud.</li>
+<li>Prévoir le nommage : <code>hub.&lt;groupe&gt;.lab.local</code> pour le frontend et <code>api.&lt;groupe&gt;.lab.local</code> pour l'API (entrées <code>/etc/hosts</code> du poste).</li>
+<li>Snapshot Proxmox des 3 VM : <code>td6-cluster</code>.</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Lancer un pod Nginx impératif (<code>kubectl run</code>), le supprimer, constater qu'il ne revient pas. Question ouverte : quel objet manque ?</p></dd>
+<dt>Validation</dt><dd><p>3 nœuds <code>Ready</code> ; chaque étudiant sait dire ce qui se passe entre <code>kubectl apply</code> et le démarrage d'un conteneur.</p></dd>
+<dt>Livrable</dt><dd><p>Squelette de l'<strong>adapter Kubernetes</strong> (même interface <code>deploy / status / logs / scale / restart</code> que l'adapter Docker).</p></dd>
+</dl>
+</article>
+
+<article class="td" id="td7">
+<header><span class="rel">V1.2</span><h4>TD7 — Pods, Deployments, Services</h4><span class="inc">Incident 02</span></header>
+<dl class="fiche">
+<dt>Objectifs</dt><dd><p>Passer de l'impératif au déclaratif ; comprendre la boucle de réconciliation et le rôle des labels. Le frontend, sans état, sert de support : le backend arrive au TD8, avec son stockage.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Écrire un manifeste Pod pour le frontend (image non-root du TD2, port 8080), l'appliquer, le supprimer : il ne revient pas.</li>
+<li>Écrire un Deployment <code>hub-frontend</code> avec <code>replicas: 3</code>, appliquer, supprimer un pod et regarder <code>kubectl get pods -w</code> : le contrôleur le recrée.</li>
+<li>Lire la chaîne Deployment → ReplicaSet → Pods avec <code>kubectl describe</code> et les <code>ownerReferences</code>.</li>
+<li>Créer un Service <code>ClusterIP</code> qui sélectionne les pods par label ; tester depuis un pod de debug (<code>kubectl run tmp --rm -it --image=busybox -- sh</code>, puis <code>wget -qO- http://hub-frontend:8080/healthz</code>). Casser volontairement un label pour voir les endpoints disparaître.</li>
+<li>Exposer temporairement le frontend en <code>NodePort</code> et ouvrir l'application : la page de connexion s'affiche, la connexion échoue faute de backend. Noter le message obtenu, il sert de repère pour le TD8.</li>
+<li><strong>Incident 02 Node down</strong> : le formateur arrête <code>k3s-w1</code> depuis Proxmox. Observer le passage en <code>NotReady</code>, le délai avant replanification des pods, puis le retour du nœud.</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Forcer la répartition des 3 réplicas du frontend sur des nœuds différents (<code>topologySpreadConstraints</code> ou anti-affinité).</p></dd>
+<dt>Validation</dt><dd><p>Arrêt d'un worker sans interruption de <code>/healthz</code> au-delà du délai expliqué.</p></dd>
+<dt>Livrable</dt><dd><p>L'adapter Kubernetes génère Deployment et Service depuis l'AppSpec. Tableau dans <code>docs/</code> : chaque champ de l'AppSpec et son équivalent Compose puis Kubernetes.</p></dd>
+</dl>
+</article>
+
+<article class="td" id="td8">
+<header><span class="rel">V1.3</span><h4>TD8 — Stockage, configuration, backend, Ingress</h4><span class="inc">Incident 03</span></header>
+<dl class="fiche">
+<dt>Objectifs</dt><dd><p>Donner un état persistant à la base ; déployer le backend ; injecter configuration et secrets ; exposer proprement l'application ; régler le problème de la configuration figée au build.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Déployer un PostgreSQL générique en Deployment sans volume, créer une table de démonstration, supprimer le pod : <strong>incident 03 Data loss</strong>, version Kubernetes.</li>
+<li>Créer un PersistentVolumeClaim sur la StorageClass <code>local-path</code>, relancer, vérifier la persistance. Expliquer la limite : le volume est lié à un nœud.</li>
+<li>Passer à un StatefulSet avec <code>volumeClaimTemplates</code> ; comparer avec un Deployment (identité stable, ordre de démarrage).</li>
+<li>Installer le backend Supabase dans le namespace <code>supabase</code> avec le chart communautaire, en désactivant les composants inutiles et en renseignant les secrets générés au TD4 (Secret Kubernetes). Vérifier que la base utilise bien un PVC. Montrer que <code>kubectl get secret -o yaml</code> révèle les valeurs en base64 (encodage, pas chiffrement).</li>
+<li>Appliquer les migrations avec un <strong>Job</strong> : les 5 fichiers de <code>supabase/migrations/</code> montés depuis une ConfigMap, exécutés dans l'ordre avec <code>psql</code>, une fois la base, Auth et Storage prêts. Le Job est idempotent côté Kubernetes (on peut le relancer), pas côté SQL : expliquer la différence.</li>
+<li>Reprendre la procédure du README : premier facilitateur par invitation puis <code>bootstrap_facilitator.sql</code>, URL du site et URL de redirection <code>/reset-password</code>, inscription publique désactivée, SMTP. En lab, un serveur SMTP de test dans le cluster suffit. <code>seed.sql</code> n'est pas appliqué.</li>
+<li><strong>Configuration à l'exécution</strong> : l'image construite au TD2 contient l'URL de l'API choisie au build ; elle ne peut pas servir pour <code>api.&lt;groupe&gt;.lab.local</code>. Prototyper la solution : un <code>config.js</code> monté depuis une ConfigMap et lu par l'application avant les variables du build. Cette évolution demande une petite modification de <code>index.html</code> et de <code>src/integrations/supabase/client.ts</code> ; la noter comme tâche du fil produit. Un même artefact doit pouvoir être promu d'un environnement à l'autre.</li>
+<li>Créer un Ingress Traefik : <code>hub.&lt;groupe&gt;.lab.local</code> vers le frontend, <code>api.&lt;groupe&gt;.lab.local</code> vers le gateway du backend. Vérifier que les notifications temps réel fonctionnent : le WebSocket doit traverser l'Ingress.</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Rendre la base accessible uniquement depuis le cluster (aucun NodePort) et expliquer pourquoi un PVC <code>local-path</code> pose problème si le nœud de la base tombe (piste : stockage distribué comme Longhorn, hors périmètre).</p></dd>
+<dt>Validation</dt><dd><p><code>http://hub.&lt;groupe&gt;.lab.local</code> fonctionne ; les données saisies (tâche, événement) sont conservées après suppression de tous les pods du frontend et du backend.</p></dd>
+<dt>Livrable</dt><dd><p><code>orchestlab deploy --target k8s</code> déploie le frontend et référence le backend ; l'adapter gère volume → PVC, secrets → Secret, configuration → ConfigMap et un champ <code>expose</code> → Ingress.</p></dd>
+</dl>
+</article>
+</section>
+
+<section class="chap" id="operer">
+<p class="eyebrow">Release V2.0</p>
+<h3>Opérer — TD9 et TD10</h3>
+<p>À la fin de ce bloc, la couche API absorbe une charge multipliée par 5 en scalant seule, le trafic n'est envoyé qu'aux pods prêts et une mauvaise release se corrige en une commande.</p>
+
+<article class="td" id="td9">
+<header><span class="rel">V2.0</span><h4>TD9 — Ressources, probes, autoscaling</h4><span class="inc">Incident 05</span></header>
+<dl class="fiche">
+<dt>Objectifs</dt><dd><p>Déclarer les besoins en ressources ; laisser Kubernetes juger la santé des pods ; scaler automatiquement <strong>le bon composant</strong>.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Ajouter <code>livenessProbe</code> et <code>readinessProbe</code> sur <code>/healthz</code> pour le frontend, et vérifier celles de GoTrue (<code>/auth/v1/health</code>) et des autres composants du backend. Couper la base : les composants dépendants sortent des endpoints sans redémarrer. Une liveness qui interroge la base est l'erreur à ne pas commettre : dire pourquoi.</li>
+<li>Ajouter une <code>startupProbe</code> aux composants lents à démarrer et expliquer ce qu'elle évite.</li>
+<li>Déclarer <code>requests</code> et <code>limits</code> CPU/mémoire. Provoquer un dépassement mémoire volontaire (limite trop basse sur un composant du backend) : observer <code>OOMKilled</code> dans <code>kubectl describe</code>.</li>
+<li>Vérifier metrics-server : <code>kubectl top nodes</code>, <code>kubectl top pods</code>. Identifier les composants les plus gourmands.</li>
+<li>Créer un HorizontalPodAutoscaler (cible 60 % CPU, 2 à 8 réplicas) sur la couche API sans état (REST). Se demander pourquoi on ne le pose pas sur la base, ni sur un frontend statique qui consomme très peu.</li>
+<li><strong>Incident 05 Traffic x5</strong> : le formateur lance un test de charge (k6 ou <code>hey</code>) qui s'authentifie avec un compte de test dédié (jamais le compte du facilitateur) puis liste projets et tâches via l'API. Suivre <code>kubectl get hpa -w</code>, expliquer le délai de réaction, puis observer le nombre de connexions de la base : la couche API monte en charge, la base devient le goulot.</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Trouver par la mesure des <code>requests</code> réalistes pour le composant REST, expliquer pourquoi un HPA sans <code>requests</code> ne fonctionne pas, et dire ce qu'il faudrait ajouter devant la base si on montait à 8 réplicas (piste : pooler de connexions).</p></dd>
+<dt>Validation</dt><dd><p>Sous charge, le nombre de réplicas monte puis redescend ; aucune erreur 5xx liée à des pods non prêts ; le diagnostic désigne le bon composant.</p></dd>
+<dt>Livrable</dt><dd><p>L'AppSpec gagne <code>resources</code> et <code>autoscale</code> (min, max, cible) ; l'adapter Docker les ignore en le signalant clairement. C'est un exemple concret de ce qui ne se traduit pas.</p></dd>
+</dl>
+</article>
+
+<article class="td" id="td10">
+<header><span class="rel">V2.0</span><h4>TD10 — Rollout, rollback, packaging</h4><span class="inc">Incident 06</span></header>
+<dl class="fiche">
+<dt>Objectifs</dt><dd><p>Livrer une nouvelle version sans coupure ; revenir en arrière vite ; industrialiser les manifestes ; comprendre qu'un retour arrière applicatif ne défait pas une migration de base.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Écrire un script de livraison <code>deploy/ci.sh</code> qui enchaîne les portes de qualité du dépôt (<code>npm run typecheck</code>, <code>npm test</code>, et <code>npm run db:test</code> pour les 42 tests de sécurité), puis build, scan, push.</li>
+<li>Passer le frontend de <code>0.2.1</code> à <code>0.3.0</code> (modification visible, par exemple un libellé) avec <code>kubectl set image</code>, suivre <code>kubectl rollout status</code>. Régler <code>maxSurge</code> et <code>maxUnavailable</code>.</li>
+<li><strong>Incident 06 Bad release, variante 1</strong> : le formateur publie une image <code>0.4.0</code> dont le <code>nginx.conf</code> est invalide. Les pods plantent au démarrage, le rollout reste bloqué (grâce aux probes du TD9), diagnostic par <code>logs --previous</code>, puis <code>kubectl rollout undo</code>.</li>
+<li><strong>Variante 2</strong> : une image <code>0.4.1</code> construite avec une mauvaise URL d'API. Les pods sont <code>Ready</code>, les probes passent, les utilisateurs voient un écran de connexion qui échoue. Constater qu'aucune probe ne détecte cette panne et ajouter un <strong>test de fumée</strong> après déploiement (par exemple un Job qui vérifie que l'API répond depuis l'URL publique, inspiré de <code>scripts/e2e-check.mjs</code>). Ce script de bout en bout nécessite les clés <code>anon</code> et <code>service_role</code> : à n'exécuter que sur un environnement de test, jamais sur celui d'un utilisateur réel.</li>
+<li>Lire <code>kubectl rollout history</code> et annoter les révisions (<code>kubernetes.io/change-cause</code>).</li>
+<li>Comparer RollingUpdate et Recreate ; présenter le principe du blue/green et du canary sans l'implémenter.</li>
+<li>Empaqueter le frontend en chart Helm (valeurs : tag d'image, réplicas, domaines, configuration d'exécution) ; <code>helm install</code>, <code>helm upgrade</code>, <code>helm rollback</code>. Montrer ce qu'un <code>helm rollback</code> ne fait pas : si la release 0.3.0 avait ajouté une migration SQL, le schéma reste migré. Discuter la règle « migrations compatibles avec la version précédente » (ajouter d'abord, retirer plus tard).</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Déployer un deuxième environnement <code>endostory-staging</code> dans un autre namespace avec le même chart, la même image et un autre fichier de valeurs (autre URL d'API, autre base de test).</p></dd>
+<dt>Validation</dt><dd><p>Retour à une version saine en moins de 2 minutes après détection d'une mauvaise release ; la variante 2 est détectée automatiquement après déploiement.</p></dd>
+<dt>Livrable</dt><dd><p><code>orchestlab rollback</code> implémenté pour les deux adapters ; documentation des différences (Compose n'a pas d'historique de révisions) et de la limite des migrations.</p></dd>
+</dl>
+</article>
+</section>
+
+<section class="chap" id="td11">
+<p class="eyebrow">Release V2.0</p>
+<h3>Observabilité : métriques, logs, alertes</h3>
+<article class="td">
+<header><span class="rel">TD11</span><h4>Observabilité</h4></header>
+<dl class="fiche">
+<dt>Objectif</dt><dd><p>Chaque groupe répond en moins de 5 minutes à « EndoStory Hub va-t-il bien, et sinon pourquoi ? » grâce à un dashboard, une recherche de logs et une alerte. Ce TD prépare directement le volet observabilité de l'audit.</p></dd>
+<dt>Notions</dt><dd><p>Les trois piliers (métriques, logs, traces) ; modèle pull de Prometheus ; signaux clés (latence, trafic, erreurs, saturation) ; méthode RED pour un service, USE pour une ressource ; différence entre surveiller et alerter ; observer une application qui n'expose pas ses propres métriques.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li>Installer <code>kube-prometheus-stack</code> avec Helm dans un namespace <code>monitoring</code> (Prometheus, Alertmanager, Grafana, node-exporter, kube-state-metrics). Réduire la rétention et les ressources pour tenir sur le lab.</li>
+<li>Explorer les dashboards fournis : nœuds, pods, namespaces <code>endostory</code> et <code>supabase</code>. Retrouver l'effet du test de charge du TD9.</li>
+<li>L'application n'a pas de <code>/metrics</code> : choisir où mesurer. (a) <strong>L'Ingress</strong> : activer les métriques Prometheus de Traefik et déclarer un ServiceMonitor ; c'est là qu'on obtient débit, codes HTTP et durée des requêtes pour <code>hub.</code> et <code>api.</code>. (b) Un <strong>exporter Nginx</strong> en sidecar du frontend (nécessite d'exposer l'état de Nginx en interne). (c) Un <strong>exporter PostgreSQL</strong> pour connexions, transactions et taille. Vérifier chaque cible dans Prometheus (Status → Targets).</li>
+<li>Écrire en PromQL : taux de requêtes par seconde sur l'API, taux d'erreurs 5xx, latence p95 avec <code>histogram_quantile</code>, connexions de la base par rapport au maximum. Vérifier les noms exacts des métriques sur la version de Traefik installée. Construire un dashboard Grafana « EndoStory Hub RED ».</li>
+<li>Installer Loki en mode monolithique et Grafana Alloy comme collecteur de logs (Promtail est déprécié). Rechercher en LogQL les erreurs d'Auth ou de REST sur 15 minutes et corréler avec le pic d'erreurs du dashboard.</li>
+<li>Créer une <code>PrometheusRule</code> : alerte si le taux de 5xx de l'API dépasse 5 % pendant 2 minutes, alerte sur pod en redémarrage en boucle, alerte si les connexions de la base dépassent 80 % du maximum, alerte sur volume de la base presque plein. Rejouer l'incident 01 et vérifier le déclenchement dans Alertmanager.</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Définir un SLO simple (par exemple 99 % des requêtes de lecture des projets en moins de 500 ms sur 1 h), l'afficher dans Grafana et dire s'il est tenu pendant un test de charge. Bonus : surveiller la tâche d'échéances horaire de la base (si <code>pg_cron</code> est actif) et alerter si elle n'a pas tourné depuis 2 h.</p></dd>
+<dt>Validation</dt><dd><p>Dashboard RED fonctionnel ; recherche de logs filtrée par composant ; une alerte déclenchée puis résolue, avec capture.</p></dd>
+<dt>Livrable</dt><dd><p><code>orchestlab status</code> affiche état, réplicas prêts et dernières erreurs pour les deux cibles ; <code>orchestlab logs</code> unifie <code>docker compose logs</code> et <code>kubectl logs</code>.</p></dd>
+</dl>
+</article>
+</section>
+
+<section class="chap" id="td12">
+<p class="eyebrow">Release V2.0</p>
+<h3>Sécurité et analyse de vulnérabilités</h3>
+<article class="td">
+<header><span class="rel">TD12</span><h4>Sécurité et vulnérabilités</h4></header>
+<dl class="fiche">
+<dt>Objectif</dt><dd><p>Chaque groupe sait produire un état des vulnérabilités d'EndoStory Hub (code, images, configuration, droits, réseau), prioriser les constats et corriger les plus graves. C'est une répétition générale de l'audit final.</p></dd>
+<dt>Notions</dt><dd><p>Surface d'attaque d'un cluster (images, runtime, API server, nœuds, réseau, secrets) ; CVE et score CVSS ; référentiel CIS Kubernetes Benchmark ; moindre privilège ; défense en profondeur : les droits Kubernetes protègent le cluster, la RLS protège les données entre projets.</p></dd>
+<dt>Déroulé</dt><dd><ol>
+<li><strong>Code et dépendances</strong> : <code>npm audit</code> et <code>trivy fs</code> sur le dépôt (dépendances du <code>package-lock.json</code>, secrets, erreurs de configuration du Dockerfile). Prioriser : une dépendance de développement présente seulement à la construction n'a pas le même risque qu'une dépendance embarquée dans le bundle.</li>
+<li><strong>Images</strong> : scanner avec Trivy l'image du frontend et les images du backend ; comparer l'image du TD2 avant et après changement de base. Corriger en changeant de base et reconstruire.</li>
+<li><strong>Configuration Kubernetes</strong> : <code>trivy k8s --report summary</code> ou Kubescape sur les namespaces <code>endostory</code> et <code>supabase</code> ; relever les constats (conteneur root, pas de limites, <code>privileged</code>, système de fichiers en écriture).</li>
+<li><strong>Nœuds</strong> : lancer kube-bench en Job sur le control plane, lire les échecs CIS et en corriger un ou deux. Noter que k3s documente son propre guide de durcissement CIS.</li>
+<li><strong>Pods durcis</strong> : <code>securityContext</code> sur le frontend (<code>runAsNonRoot</code>, <code>readOnlyRootFilesystem</code> avec des <code>emptyDir</code> pour les répertoires temporaires de Nginx, <code>allowPrivilegeEscalation: false</code>, <code>capabilities.drop: [ALL]</code>) ; Pod Security Admission en mode <code>restricted</code> sur <code>endostory</code>. Pour <code>supabase</code>, de nombreuses images tournent en root : appliquer <code>baseline</code>, lister chaque écart et le justifier comme dette (c'est un constat, pas un échec).</li>
+<li><strong>RBAC</strong> : créer un ServiceAccount <code>ci-deployer</code> limité aux namespaces <code>endostory</code> et <code>supabase</code> (Role + RoleBinding), tester avec <code>kubectl auth can-i --as</code>. Désactiver le montage automatique du jeton là où il est inutile.</li>
+<li><strong>Réseau</strong> : « deny all » dans chaque namespace, puis autoriser uniquement Ingress → frontend, Ingress → gateway, gateway → Auth/REST/Realtime/Storage/Functions, ces composants → base. Prouver depuis un pod de debug du namespace <code>endostory</code> que la base n'est plus joignable. Limite à noter : une NetworkPolicy standard ne filtre pas par nom de domaine, donc « seule la fonction <code>ai-assistant</code> sort vers l'API Claude » demande un CNI comme Cilium ou un contrôle à la périphérie.</li>
+<li><strong>Secrets et comptes</strong> : activer le chiffrement au repos de k3s (<code>--secrets-encryption</code>) ; vérifier qu'aucun compte de développement n'existe dans la base du cluster (le compte créé par <code>seed.sql</code> est un constat critique s'il est présent) ; lister les secrets à renouveler si le secret JWT fuit.</li>
+<li><strong>Données</strong> : exécuter les 42 tests de sécurité de la base (<code>npm run db:test</code>) sur un environnement de test et relier chaque famille de tests (isolement entre projets, anti-escalade de rôle, stockage) à un risque du cluster qu'elle ne couvre pas.</li>
+</ol></dd>
+<dt>Défi</dt><dd><p>Passer de N vulnérabilités critiques et hautes sur les images à zéro critique, et justifier par écrit chaque haute restante (pas de correctif disponible, non exploitable dans ce contexte).</p></dd>
+<dt>Validation</dt><dd><p>Tableau des constats avant/après avec sévérité ; PSA <code>restricted</code> actif sur <code>endostory</code> et écarts de <code>supabase</code> documentés ; NetworkPolicy prouvée par un test.</p></dd>
+<dt>Livrable</dt><dd><p><code>orchestlab audit</code> lance Trivy sur les images de l'AppSpec et produit un résumé ; l'AppSpec gagne un bloc <code>security</code> minimal (non-root, lecture seule) traduit par chaque adapter.</p></dd>
+</dl>
+</article>
+</section>
+
+<section class="chap" id="tp">
+<p class="eyebrow">Évaluation · 6 h</p>
+<h3>TP final — Déployer EndoStory Hub sur Kubernetes dans Proxmox</h3>
+<p class="lead">En 6 h, chaque groupe repart de VM vierges et livre EndoStory Hub en production sur un cluster k3s, observable et durci, en s'appuyant sur ses livrables des TD. Pas de nouvelle notion : on évalue l'intégration et l'autonomie.</p>
+<figure>
+<div class="fig">
+<svg viewBox="0 0 760 660" role="img" aria-label="TP final : EndoStory Hub sur k3s, exposé par Ingress et observé par Prometheus">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="h" x="24" y="30">TP final : EndoStory Hub sur k3s, exposé par Ingress et observé par Prometheus</text>
+<text class="s" x="24" y="50">3 VM Proxmox · namespaces endostory, supabase et monitoring · registry privé</text>
+<rect class="grp" x="24" y="120" width="712" height="520" rx="8"/><text class="g" x="40" y="142">Hôte Proxmox</text>
+<rect class="grp" x="40" y="156" width="680" height="420" rx="8"/><text class="t" x="56" y="178">Cluster k3s</text>
+<rect class="grp" x="56" y="252" width="200" height="244" rx="8"/><text class="s" x="72" y="488">namespace endostory</text>
+<rect class="grp" x="272" y="252" width="250" height="244" rx="8"/><text class="s" x="288" y="488">namespace supabase</text>
+<rect class="grp" x="538" y="252" width="166" height="244" rx="8"/><text class="s" x="554" y="488">namespace monitoring</text>
+<g class="ln">
+<path d="M380 116V188" marker-end="url(#ar2)"/>
+<path d="M310 228V258H156V288" marker-end="url(#ar2)"/>
+<path d="M450 228V258H397V276" marker-end="url(#ar2)"/>
+<path d="M397 316V324" marker-end="url(#ar2)"/>
+<path d="M288 344H280V440H288" marker-end="url(#ar2)"/>
+<path d="M288 392H280"/>
+</g>
+<path class="dash" d="M552 302H530V344H506"/>
+<path class="dash" d="M552 302H530V472H200V344"/>
+<text class="s" x="160" y="278">hub.</text><text class="s" x="456" y="262">api.</text>
+<rect class="bx" x="290" y="64" width="180" height="52" rx="8"/><text class="t" x="380" y="88" text-anchor="middle">Navigateur</text><text class="s" x="380" y="104" text-anchor="middle">hub.groupe.lab.local</text>
+<rect class="key" x="280" y="188" width="200" height="40" rx="8"/><text class="t" x="380" y="212" text-anchor="middle">Ingress Traefik</text>
+<rect class="bx" x="72" y="288" width="168" height="56" rx="8"/><text class="t" x="156" y="312" text-anchor="middle">Frontend</text><text class="s" x="156" y="328" text-anchor="middle">Nginx non-root · 3 réplicas</text>
+<rect class="bx" x="288" y="276" width="218" height="40" rx="8"/><text class="t" x="397" y="300" text-anchor="middle">Kong (gateway)</text>
+<rect class="bx" x="288" y="324" width="218" height="40" rx="8"/><text class="t" x="397" y="348" text-anchor="middle">Auth · REST · Realtime · Storage</text>
+<rect class="bx" x="288" y="372" width="218" height="40" rx="8"/><text class="t" x="397" y="396" text-anchor="middle">Edge Functions</text>
+<rect class="bx" x="288" y="420" width="218" height="40" rx="8"/><text class="t" x="397" y="444" text-anchor="middle">PostgreSQL · StatefulSet + PVC</text>
+<rect class="bx" x="552" y="272" width="138" height="52" rx="8"/><text class="t" x="621" y="296" text-anchor="middle">Prometheus</text><text class="s" x="621" y="312" text-anchor="middle">métriques + alertes</text>
+<rect class="bx" x="552" y="336" width="138" height="52" rx="8"/><text class="t" x="621" y="360" text-anchor="middle">Loki + Alloy</text><text class="s" x="621" y="376" text-anchor="middle">logs centralisés</text>
+<rect class="bx" x="552" y="400" width="138" height="52" rx="8"/><text class="t" x="621" y="424" text-anchor="middle">Grafana</text><text class="s" x="621" y="440" text-anchor="middle">dashboard RED</text>
+<rect class="base" x="56" y="520" width="200" height="40" rx="8"/><rect class="base" x="280" y="520" width="200" height="40" rx="8"/><rect class="base" x="504" y="520" width="200" height="40" rx="8"/>
+<text class="n" x="156" y="544" text-anchor="middle">k3s-cp · control plane</text><text class="n" x="380" y="544" text-anchor="middle">k3s-w1 · worker</text><text class="n" x="604" y="544" text-anchor="middle">k3s-w2 · worker</text>
+<rect class="bx" x="56" y="592" width="256" height="40" rx="8"/><text class="n" x="184" y="616" text-anchor="middle">Registry privé · images scannées</text>
+</svg>
+</div>
+<figcaption>Le navigateur appelle deux noms : <code>hub.</code> pour le frontend et <code>api.</code> pour le gateway du backend. Les pointillés montrent Prometheus qui collecte les métriques du frontend et du backend (Ingress, exporters) ; les pods des trois namespaces sont répartis sur les 3 VM et les images viennent du registry privé.</figcaption>
+</figure>
+<h4>Énoncé remis aux étudiants</h4>
+<div class="tbl"><table>
+<thead><tr><th>Étape</th><th>Durée</th><th>Attendu</th></tr></thead>
+<tbody>
+<tr><td>Infrastructure</td><td class="pts">1 h</td><td>3 VM Proxmox clonées depuis le template, cluster k3s 1 control plane + 2 workers, accès <code>kubectl</code> depuis le poste, registry privé opérationnel.</td></tr>
+<tr><td>Application</td><td class="pts">2 h</td><td>Image du frontend construite, scannée et poussée ; backend déployé dans <code>supabase</code> avec base en StatefulSet et PVC ; migrations appliquées par un Job ; premier facilitateur créé selon la procédure du README (sans <code>seed.sql</code>) ; configuration en ConfigMap, secrets générés en Secret ; Ingress sur <code>hub.&lt;groupe&gt;.lab.local</code> et <code>api.&lt;groupe&gt;.lab.local</code> ; déploiement via <code>orchestlab deploy --target k8s</code> ou le chart Helm.</td></tr>
+<tr><td>Exploitation</td><td class="pts">1 h</td><td>Probes, <code>requests/limits</code>, HPA sur la couche REST, 3 réplicas minimum du frontend répartis sur les nœuds, test de fumée après déploiement.</td></tr>
+<tr><td>Observabilité</td><td class="pts">1 h</td><td>kube-prometheus-stack, Loki, dashboard RED sur l'Ingress, métriques de la base, deux alertes actives.</td></tr>
+<tr><td>Sécurité</td><td class="pts">1 h</td><td>PSA <code>restricted</code> sur <code>endostory</code> et écarts de <code>supabase</code> documentés, NetworkPolicies, RBAC pour un compte de déploiement, zéro vulnérabilité critique sur les images, aucun compte de développement dans la base.</td></tr>
+<tr><td>Incident surprise</td><td class="pts">dernière h</td><td>Le formateur tire au sort un incident de l'annexe sans prévenir. Le groupe le détecte par ses outils, le résout et rédige un post-mortem court.</td></tr>
+</tbody></table></div>
+<p><strong>Contraintes</strong> : tout est versionné dans Git (aucune action manuelle non documentée, y compris la procédure du premier facilitateur) ; un <code>README</code> permet à un autre groupe de redéployer depuis zéro ; aucun secret dans le dépôt ; chaque groupe génère ses propres clés, qui ne sont jamais celles d'un autre groupe ni d'un environnement réel.</p>
+<p><strong>Livrables</strong> : dépôt Git taggé <code>v2.0</code>, schéma d'architecture, procédure de déploiement, post-mortem de l'incident, captures du dashboard et des alertes.</p>
+</section>
+
+<section class="chap" id="audit">
+<p class="eyebrow">Évaluation · 3 h</p>
+<h3>Audit final — Vulnérabilités et observabilité</h3>
+<p class="lead">L'audit est noté sur 20 : 12 points pour le rapport, 8 pour la soutenance. Chaque groupe audite le cluster d'un <strong>autre</strong> groupe (audit croisé), puis défend ses corrections sur son propre cluster. On évalue la méthode autant que le résultat.</p>
+<p><strong>Déroulé</strong> : accès en lecture seule au cluster audité (ServiceAccount fourni par le groupe audité, ce qui teste aussi leur RBAC) ; 2 h de collecte et d'analyse ; 1 h de restitution croisée de 10 minutes par groupe.</p>
+<h4>Grille d'évaluation</h4>
+<div class="tbl"><table>
+<thead><tr><th>Domaine</th><th>Points de contrôle</th><th>Outils attendus</th><th class="pts">Points</th></tr></thead>
+<tbody>
+<tr><td>Images</td><td>CVE critiques et hautes, base minimale, non-root, tags versionnés, provenance registry, absence de secret dans le bundle livré (hors clé <code>anon</code>)</td><td>Trivy</td><td class="pts">3</td></tr>
+<tr><td>Configuration des workloads</td><td>securityContext, limites de ressources, probes, privilèges, montage du jeton, écarts du namespace <code>supabase</code> justifiés</td><td>Trivy k8s ou Kubescape</td><td class="pts">3</td></tr>
+<tr><td>Cluster et nœuds</td><td>écarts CIS, accès à l'API server, chiffrement des Secrets, version de k3s à jour</td><td>kube-bench</td><td class="pts">2</td></tr>
+<tr><td>Accès et réseau</td><td>RBAC (comptes trop larges, cluster-admin), PSA, NetworkPolicies effectives (base injoignable depuis le frontend), exposition Ingress, absence de compte de développement dans la base</td><td><code>kubectl auth can-i</code>, pod de test</td><td class="pts">2</td></tr>
+<tr><td>Secrets</td><td>rien en clair dans Git ni dans les manifestes, tri public/secret correct, rotation possible et coût connu</td><td>gitleaks</td><td class="pts">1</td></tr>
+<tr><td>Observabilité</td><td>mesures sur l'Ingress et la base, dashboard RED, logs centralisés et filtrables, alertes pertinentes et testées, SLO défini, test de fumée après déploiement</td><td>Prometheus, Grafana, Loki</td><td class="pts">4</td></tr>
+<tr><td>Qualité du rapport</td><td>constats priorisés (criticité × exploitabilité), preuves, recommandations actionnables</td><td>—</td><td class="pts">2</td></tr>
+<tr><td>Soutenance</td><td>restitution claire, corrections démontrées en direct sur son propre cluster, réponses aux questions</td><td>—</td><td class="pts">3</td></tr>
+<tr><td>Total</td><td></td><td></td><td class="pts"><strong>20</strong></td></tr>
+</tbody></table></div>
+<h4>Structure imposée du rapport (8 à 12 pages)</h4>
+<ol>
+<li>Synthèse pour un décideur : niveau de risque global, 3 constats majeurs, 3 actions prioritaires.</li>
+<li>Périmètre et méthode : ce qui a été audité, outils, limites.</li>
+<li>Constats : pour chacun, description, preuve (commande et sortie), criticité, recommandation.</li>
+<li>Évaluation de l'observabilité : peut-on détecter et diagnostiquer les 6 incidents du cours sur EndoStory Hub avec les outils en place ? Répondre incident par incident.</li>
+<li>Plan de remédiation priorisé.</li>
+</ol>
+<div class="note"><p><strong>Questions transverses notées à l'oral</strong> : (1) quels contrôles de sécurité et d'observabilité OrchestLab peut-il exprimer dans l'AppSpec de façon neutre, et lesquels restent propres à Kubernetes ? (2) La configuration d'EndoStory Hub est-elle figée au build ou lue à l'exécution, et qu'est-ce que cela change pour la promotion d'une release et pour la rotation d'une clé ?</p></div>
+</section>
+
+<section class="chap" id="annexes">
+<p class="eyebrow">Annexes</p>
+<h3>Incidents à injecter</h3>
+<p>Les 6 incidents du cours, avec la manière de les provoquer sur EndoStory Hub et le signal que les étudiants doivent repérer. Ils servent pendant les TD puis pour le tirage au sort du TP final.</p>
+<div class="tbl"><table>
+<thead><tr><th>Incident</th><th>Comment le provoquer</th><th>Signal attendu</th><th>Réponse attendue</th></tr></thead>
+<tbody>
+<tr><td>01 API down</td><td><code>docker kill</code> ou <code>kubectl delete pod</code> sur le composant REST ; en TP, faire échouer sa sonde de santé</td><td>page de connexion affichée mais listes en erreur, pod en redémarrage, alerte de crash en boucle</td><td>probes, politique de redémarrage, réplicas multiples</td></tr>
+<tr><td>02 Node down</td><td>arrêter une VM worker depuis Proxmox</td><td>nœud <code>NotReady</code>, pods replanifiés ; la base, liée à un nœud par son volume local, ne repart pas ailleurs</td><td>réplicas répartis, anti-affinité, limite du stockage local</td></tr>
+<tr><td>03 Data loss</td><td>supprimer le pod ou le volume de la base sans PVC ; en local, <code>supabase stop --no-backup</code></td><td>projets de départ revenus par les migrations, mais tâches, événements et documents saisis disparus</td><td>volume, PVC, StatefulSet, sauvegardes</td></tr>
+<tr><td>04 Secret leak</td><td>commit d'une fausse clé <code>service_role</code> ou d'une fausse clé d'API dans le dépôt</td><td>alerte gitleaks, valeur visible dans <code>git log</code></td><td>rotation (coût : clés dérivées et reconstruction du frontend), Secret, scanner en pre-commit</td></tr>
+<tr><td>05 Traffic x5</td><td>test de charge k6 ou <code>hey</code> authentifié sur l'API via l'Ingress</td><td>latence p95 et CPU de la couche REST en hausse, connexions de la base proches du maximum</td><td>requests/limits, HPA sur la couche sans état, pooler de connexions</td></tr>
+<tr><td>06 Bad release</td><td>variante 1 : image au <code>nginx.conf</code> invalide ; variante 2 : image construite avec une mauvaise URL d'API</td><td>variante 1 : rollout bloqué, <code>CrashLoopBackOff</code> ; variante 2 : pods <code>Ready</code> mais connexion en échec côté utilisateur</td><td>rollback, stratégie de rollout, test de fumée après déploiement</td></tr>
+</tbody></table></div>
+<h4>Bonus — Adapter Nomad</h4>
+<p>Pour les groupes en avance : installer Nomad en mode dev sur une VM, écrire l'adapter Nomad qui traduit l'AppSpec du frontend en jobspec (groupes, tâches, services), garder le backend <code>external</code>, et documenter les champs non traduisibles. C'est la preuve finale de l'agnosticité.</p>
+<h4>Références officielles</h4>
+<ul>
+<li><a href="https://docs.docker.com/" target="_blank" rel="noopener">Docker — documentation</a> et <a href="https://docs.docker.com/compose/" target="_blank" rel="noopener">Docker Compose</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/" target="_blank" rel="noopener">Kubernetes — concepts</a> et <a href="https://kubernetes.io/docs/concepts/workloads/" target="_blank" rel="noopener">workloads</a></li>
+<li><a href="https://docs.k3s.io/" target="_blank" rel="noopener">k3s — documentation</a></li>
+<li><a href="https://helm.sh/docs/" target="_blank" rel="noopener">Helm</a></li>
+<li><a href="https://supabase.com/docs/guides/self-hosting" target="_blank" rel="noopener">Supabase — auto-hébergement</a> et <a href="https://github.com/supabase-community/supabase-kubernetes" target="_blank" rel="noopener">chart Helm communautaire pour Kubernetes</a></li>
+<li><a href="https://prometheus.io/docs/" target="_blank" rel="noopener">Prometheus</a>, <a href="https://grafana.com/docs/loki/latest/" target="_blank" rel="noopener">Grafana Loki</a></li>
+<li><a href="https://trivy.dev/" target="_blank" rel="noopener">Trivy</a>, <a href="https://github.com/aquasecurity/kube-bench" target="_blank" rel="noopener">kube-bench</a>, <a href="https://kubescape.io/" target="_blank" rel="noopener">Kubescape</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/security/pod-security-standards/" target="_blank" rel="noopener">Pod Security Standards</a> et <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/" target="_blank" rel="noopener">NetworkPolicies</a></li>
+<li><a href="https://developer.hashicorp.com/nomad/docs/job-specification" target="_blank" rel="noopener">HashiCorp Nomad — job specification</a></li>
+</ul>
+</section>
+
+</div>
+</main>
+</div>
+</div>
+
+<script>
+(function(){
+  // Copie du sommaire dans le menu mobile
+  var src=document.getElementById('nav'), dst=document.getElementById('mobnav-inner'), mob=document.getElementById('mobnav');
+  if(src&&dst){dst.innerHTML=src.innerHTML;dst.querySelectorAll('.k').forEach(function(k){k.remove()});
+    dst.addEventListener('click',function(e){if(e.target.closest('a'))mob.removeAttribute('open')});}
+  // Boutons de copie sur les blocs de code
+  document.querySelectorAll('.codewrap').forEach(function(w){
+    var pre=w.querySelector('pre'), b=document.createElement('button');
+    b.className='copy';b.type='button';b.textContent='Copier';
+    b.addEventListener('click',function(){
+      var txt=pre.innerText;
+      var done=function(){b.textContent='Copié';setTimeout(function(){b.textContent='Copier'},1500)};
+      try{navigator.clipboard.writeText(txt).then(done,function(){sel(pre)})}catch(e){sel(pre)}
+    });
+    w.appendChild(b);
+  });
+  function sel(el){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r)}
+  // Lien actif dans la barre latérale
+  var links=[].slice.call(document.querySelectorAll('.side nav a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var ids=Object.keys(map).map(function(id){return document.getElementById(id)}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
+      links.forEach(function(l){l.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');
+      var side=document.querySelector('.side');if(side&&a.offsetTop){var t=a.offsetTop-side.clientHeight/2;if(Math.abs(side.scrollTop-t)>side.clientHeight/2)side.scrollTop=t;}}}})},
+      {rootMargin:'-20% 0px -70% 0px'});
+    ids.forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+
+</body></html>
